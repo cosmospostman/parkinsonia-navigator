@@ -87,8 +87,8 @@
     <link rel="preload" href="./assets/inter-latin-var-Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Linked here, not imported by the script, so the first paint is already styled
          (in the dev server too, where script-imported CSS arrives only after the script runs). -->
-    <script type="module" crossorigin src="./assets/marketing-BiWzSUy9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/marketing-B4wlvhgi.css">
+    <script type="module" crossorigin src="./assets/marketing-CmK0zs7s.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/marketing-BhivEMv8.css">
   </head>
   <body>
     <header class="mk-nav">
@@ -914,8 +914,8 @@
                pixels are our confirmed parkinsonia (6) and weed-free (6) picks for the place. The
                scores are tam-v14.1, parkinsonia head, 2025. The patch was chosen as the one
                960 m window over every scored AEF place where all weed picks score 50 or more and
-               all weed-free picks under 50. Every number the charts print is computed from those
-               files in src/patch/*.svelte.
+               all weed-free picks under 50. Every number the Satellite view prints is computed
+               from those files in spectrum.ts.
              Copernicus SentiWiki, Sentinel-2 mission: "four bands at 10 m".
              NASA Earthdata, Sentinel-1 C-SAR: "SAR has the advantage of operating at wavelengths
                not impeded by cloud cover or a lack of illumination".
@@ -923,7 +923,7 @@
              Caveat to keep: confirmed pixels like these are what the model learns from, so the
                clean score map is an example and not an accuracy claim. -->
         <div class="proc">
-          <article class="proc-beat">
+          <article class="proc-beat" id="model">
             <p>
               <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> observations are
               pictures. We take the entire year's worth of pictures, cut them into individual pixels (each 10&nbsp;m
@@ -943,21 +943,19 @@
                 aria-label="Reference: NASA Earthdata, Sentinel-1 C-SAR (opens in a new tab)"
                 title="NASA Earthdata, Sentinel-1 C-SAR"
               ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-              so it reads on every pass. What is left, in date order, is each pixel's record of its year. For
-              illustration, the charts below draw two parts of that record: how green the pixel was, and how strong a
-              radar echo it sent back.
+              so it reads on every pass. What is left, in date order, is each pixel's record of its year. The drawing
+              stacks that record for one pixel: its clear <span class="nobreak">Sentinel-2</span> passes, its
+              <span class="nobreak">Sentinel-1</span> passes and its AlphaEarth summary, with
+              <span class="scene-link" data-scene="MODEL weed">the score the model gives it</span> on top.
             </p>
-            <div
-              class="proc-chart"
-              id="patch-explorer"
-              role="group"
-              aria-label="One patch through 2025, pass by pass, with one pixel's readings"
-            >
-            </div>
+            <!-- The Satellite view's shell comes here from chapter 01 while this chapter is open
+                 (marketing.ts), on its Model view. -->
+            <div class="spec-slot" id="model-slot"></div>
             <p>
-              In this scene, we have marked some sample pixels: six with parkinsonia and six without. As the country
-              dries, the radar echo fades almost everywhere, but the parkinsonia pixels stay a little brighter than the
-              weed-free ones. The likely reason is its
+              As the country dries, the
+              <span class="scene-link" data-scene="VV grass dry">radar echo fades</span> almost everywhere, but
+              <span class="scene-link" data-scene="VV weed dry">parkinsonia stays a little brighter</span> than the
+              weed-free ground. The likely reason is its
               <a href="#radar-title">stems and branches, which go on sending radar back</a>
               after the grass has cured. No single observation is enough to tell the story. We need to see the whole
               year unfold.
