@@ -645,26 +645,6 @@
                   </p>
                 </div>
               </div>
-              <!-- The Satellite view, larger: its corner button moves the shell here from its slot, in the
-                   Fullscreen layout (Mobile on a narrow window), and its way back, Esc or a click outside
-                   return it. -->
-              <dialog class="spec-dialog" id="spec-dialog" aria-label="Satellite view" closedby="any">
-                <div class="spec-dialog-slot"></div>
-                <p class="spec-note">
-                  The readings are real: every <span class="nobreak">Sentinel-2</span> and <span class="nobreak"
-                  >Sentinel-1</span> pass of 2025 over the 10&nbsp;m pixel in the drawing, on the Flinders River plain,
-                  with the 960&nbsp;m image around it. The drawing is simplified: the beams, the satellites and the
-                  plants are not to scale. The radar scattering follows the CEOS guide.
-                  <a
-                    class="ref"
-                    href="https://ceos.org/ard/files/Laymans_SAR_Interpretation_Guide_2.0.pdf"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: CEOS: A Layman's Interpretation Guide to L-band and C-band SAR data, v2.0 (opens in a new tab)"
-                    title="CEOS: A Layman's Interpretation Guide to L-band and C-band SAR data, v2.0"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                </p>
-              </dialog>
             </article>
           </div>
 
@@ -1097,6 +1077,26 @@
           </div>
         </div>
       </section>
+      <!-- The Satellite view, larger: its corner button moves the shell here from its slot (in chapter 01
+           or 03), in the Fullscreen layout (Mobile on a narrow window), and its way back, Esc or a click
+           outside return it. Outside the chapters: a dialog inside a hidden chapter would open unseen. -->
+      <dialog class="spec-dialog" id="spec-dialog" aria-label="Satellite view" closedby="any">
+        <div class="spec-dialog-slot"></div>
+        <p class="spec-note">
+          The readings are real: every <span class="nobreak">Sentinel-2</span> and <span class="nobreak"
+          >Sentinel-1</span> pass of 2025 over the 10&nbsp;m pixel in the drawing, on the Flinders River plain, with the
+          960&nbsp;m image around it. The drawing is simplified: the beams, the satellites and the plants are not to
+          scale. The radar scattering follows the CEOS guide.
+          <a
+            class="ref"
+            href="https://ceos.org/ard/files/Laymans_SAR_Interpretation_Guide_2.0.pdf"
+            target="_blank"
+            rel="noopener"
+            aria-label="Reference: CEOS: A Layman's Interpretation Guide to L-band and C-band SAR data, v2.0 (opens in a new tab)"
+            title="CEOS: A Layman's Interpretation Guide to L-band and C-band SAR data, v2.0"
+          ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+        </p>
+      </dialog>
     </main>
 
     <footer class="mk-footer">
