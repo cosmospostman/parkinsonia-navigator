@@ -18,6 +18,10 @@
       // (#radar-title), else chapter 01. The rule is written here because it needs the hash
       // (:target only applies late in loading). marketing.ts removes data-chapters when its
       // hidden attributes take over; if it never loads, hashchange keeps the chapter links working.
+      // The rule uses display: none even where marketing.ts hides chapters "until found", and never
+      // applies to a chapter that has the attribute. Hidden first by content-visibility (the way
+      // until-found hides), a chapter stays out of reach of find in page in Chrome once it is
+      // hidden until found.
       {
         const html = document.documentElement;
         html.dataset.chapters = "pending";
@@ -46,16 +50,45 @@
       }
     </script>
     <title>Parkinsonia Navigator</title>
+    <meta
+      name="description"
+      content="We read every Sentinel-1 and -2 satellite pass to map woody weeds like prickly acacia, rubber vine and parkinsonia, stand by stand, across northern Australia."
+    />
+    <link rel="canonical" href="https://hello-mlj.net/parkinsonia-navigator/" />
+    <!-- Link previews. The image is a fixed, unhashed file (src/public/share, shipped by
+         vite.pages.config.ts), named by its full URL as the cards require. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Parkinsonia Navigator" />
+    <meta
+      property="og:description"
+      content="We read every Sentinel-1 and -2 satellite pass to map woody weeds like prickly acacia, rubber vine and parkinsonia, stand by stand, across northern Australia."
+    />
+    <meta property="og:url" content="https://hello-mlj.net/parkinsonia-navigator/" />
+    <meta
+      property="og:image"
+      content="https://hello-mlj.net/parkinsonia-navigator/share/parkinsonia-navigator-1200x630.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Map of the Flinders River catchment. Parkinsonia scores for 2025 are painted over it, and the higher scores follow the rivers and creeks."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- The "P" square of the product logo, redrawn as pixel art at each size (dithered on purpose). -->
     <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16-BKEMP6Bj.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32-DXvfMwLV.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192-CYjhfZFt.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512-CYSGhWLP.png" />
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon-BIGQg4bZ.png" />
+    <!-- The UI font, fetched from the start rather than once the CSS asking for it has loaded.
+         The build points this at the same hashed file as the CSS, and the dev server (vite.config.ts)
+         at the same /@fs/ URL, so it downloads once. -->
+    <link rel="preload" href="./assets/inter-latin-var-Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Linked here, not imported by the script, so the first paint is already styled
          (in the dev server too, where script-imported CSS arrives only after the script runs). -->
-    <script type="module" crossorigin src="./assets/marketing-g8lqUkTo.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/marketing-iGYZmNuU.css">
+    <script type="module" crossorigin src="./assets/marketing-BiWzSUy9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/marketing-B4wlvhgi.css">
   </head>
   <body>
     <header class="mk-nav">
@@ -489,7 +522,7 @@
             <div class="spec-slot" id="spec-run-slot"></div>
 
             <article id="radar" aria-labelledby="radar-title">
-              <h3 id="radar-title">Radar: the all-weather, all-seeing eye</h3>
+              <h3 id="radar-title">Radar &mdash; a satellite's sense of touch</h3>
               <!-- This article's own slot, for a narrower or shorter window: see the run above. -->
               <div class="radar-cols">
                 <div class="spec-slot" id="radar-slot"></div>
@@ -550,7 +583,7 @@
             </article>
 
             <article id="optical" aria-labelledby="optical-title">
-              <h3 id="optical-title">How <span class="nobreak">Sentinel-2</span> reads a plant by sunlight</h3>
+              <h3 id="optical-title">Seeing in colour &mdash; a reflection of plant chemistry</h3>
               <!-- This article's own slot, for a narrower or shorter window: see the run above. -->
               <div class="radar-cols">
                 <div class="spec-slot" id="optical-slot"></div>
@@ -636,129 +669,34 @@
           </div>
 
           <article id="alphaearth" aria-labelledby="alphaearth-title">
-            <h3 id="alphaearth-title">AlphaEarth: a year of country in 64 numbers</h3>
+            <h3 id="alphaearth-title">AlphaEarth &mdash; landscape similarity in sixty-four simple numbers</h3>
             <!-- The likeness demo sits beside the prose on a wide window, and between
                  the two blocks of prose on a narrow one. -->
             <div class="radar-cols aef-cols">
               <div class="radar-prose">
                 <p>
-                  A stand of weed has a setting and a whole year behind it. AlphaEarth describes both.
+                  Sentinel radar and optical imagery give us a huge amount of information about what's happening inside
+                  every 10&times;10&nbsp;m square of the Earth's surface. But analysing each pixel in isolation loses a
+                  lot of context about its surroundings&mdash;valuable information which can boost our predictions of
+                  where weeds are.
                 </p>
                 <p>
-                  Our third source is a summary of many satellites. Google and Google DeepMind publish it as AlphaEarth
-                  Foundations, in a form called a vector embedding: a list of numbers that works like a grid reference
-                  on a map of likeness. Similar things sit close together on that map, and the distance between two
-                  things measures how alike they are.
-                  <a
-                    class="ref"
-                    href="https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Google Machine Learning Crash Course: Embedding space (opens in a new tab)"
-                    title="Google Machine Learning Crash Course: Embedding space"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                </p>
-
-                <h4>What goes into it</h4>
-                <p>
-                  AlphaEarth gives every 10&nbsp;m square of land and shallow water 64 numbers, one for each dimension
-                  of the embedding, for each year from 2017 to 2024. The numbers describe how that square and its
-                  surrounds behaved over the year.
-                  <a
-                    class="ref"
-                    href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Google Earth Engine catalog: Satellite Embedding V1 (opens in a new tab)"
-                    title="Google Earth Engine catalog: Satellite Embedding V1"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                  The model reads the year's images from <span class="nobreak">Sentinel-2</span>, <span class="nobreak"
-                  >Sentinel-1</span> and Landsat 8 and 9. In training it also had to predict other records of the same
-                  ground, so the summary holds some of what they know:
-                  <a
-                    class="ref"
-                    href="https://arxiv.org/abs/2507.22291"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Brown et al. 2025, AlphaEarth Foundations, arXiv 2507.22291 (opens in a new tab)"
-                    title="Brown et al. 2025, AlphaEarth Foundations, arXiv 2507.22291"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                </p>
-                <ul class="targets">
-                  <li>ALOS PALSAR, a longer-wave radar</li>
-                  <li>GEDI, a laser on the space station that measures canopy height</li>
-                  <li>the Copernicus 30&nbsp;m elevation model</li>
-                  <li>ERA5-Land climate records</li>
-                  <li>GRACE satellite gravity measurements</li>
-                  <li>United States land cover maps</li>
-                  <li>text from geolocated Wikipedia articles and species sightings recorded in GBIF</li>
-                </ul>
-                <p>
-                  The model trained on more than three billion image frames.
-                  <a
-                    class="ref"
-                    href="https://arxiv.org/abs/2507.22291"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Brown et al. 2025, AlphaEarth Foundations, arXiv 2507.22291 (opens in a new tab)"
-                    title="Brown et al. 2025, AlphaEarth Foundations, arXiv 2507.22291"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                  DeepMind describes that as petabytes of Earth observation data.
-                  <a
-                    class="ref"
-                    href="https://deepmind.google/blog/alphaearth-foundations-helps-map-our-planet-in-unprecedented-detail/"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Google DeepMind: AlphaEarth Foundations announcement (opens in a new tab)"
-                    title="Google DeepMind: AlphaEarth Foundations announcement"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                </p>
-
-                <h4>What it adds</h4>
-                <p>
-                  <b>Context.</b> Our own time series describes one 10&nbsp;m pixel. The embedding describes that pixel
-                  and its surrounds across the whole year, and it generally overcomes gaps from cloud and missing data.
-                  <a
-                    class="ref"
-                    href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Google Earth Engine catalog: Satellite Embedding V1 (opens in a new tab)"
-                    title="Google Earth Engine catalog: Satellite Embedding V1"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                  Google's AlphaEarth Foundations is an AI model that combines a wide range of observations and
+                  summarises them into 10&times;10&nbsp;m pixels, just like Sentinel. Instead of recording individual
+                  dates, AlphaEarth distils an entire year's worth of imagery from a range of satellites (including
+                  Sentinel), LiDAR scans, climate and rainfall records, as well as terrain elevation maps, land-cover
+                  maps and other local data. For our model, it saves us the effort of individually adding and tuning
+                  each of these sources&mdash;and it processes each pixel with its surrounding context of
+                  1.28&times;1.28&nbsp;km frames.
                 </p>
                 <p>
-                  <b>Comparison.</b> Comparing two places takes one small sum: multiply their 64 numbers pair by pair
-                  and add the results. A result near 1 means the two places are much alike, and a lower result means
-                  less alike.
-                  <a
-                    class="ref"
-                    href="https://developers.google.com/earth-engine/tutorials/community/satellite-embedding-05-similarity-search"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Earth Engine community tutorial: Similarity search with satellite embeddings (opens in a new tab)"
-                    title="Earth Engine community tutorial: Similarity search with satellite embeddings"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                  The map runs that sum between one pixel and every other, on the 2024 embeddings. The same sum finds
-                  every place that resembles a patch of known weed. The embeddings are also designed for sorting country
-                  into classes, and for finding change between one year and the next.
-                  <a
-                    class="ref"
-                    href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Google Earth Engine catalog: Satellite Embedding V1 (opens in a new tab)"
-                    title="Google Earth Engine catalog: Satellite Embedding V1"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                  They work from few examples, tens to hundreds of labelled points.
-                  <a
-                    class="ref"
-                    href="https://developers.google.com/earth-engine/tutorials/community/satellite-embedding-03-supervised-classification"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Earth Engine community tutorial: Classification with satellite embeddings (opens in a new tab)"
-                    title="Earth Engine community tutorial: Classification with satellite embeddings"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                  The result, for each 10&times;10&nbsp;m pixel, is an annual summary called an embedding vector. In the
+                  same way that a colour can be described as a specific combination of three numbers (red, green and
+                  blue), an AlphaEarth embedding vector describes landscape detail as 64 numbers. We can't interpret the
+                  meaning of those 64 dimensions directly&mdash;partly because the job of an embedding is to compress as
+                  much detail as possible&mdash;but in the same way similar colours will have a similar 3-dimensional
+                  colour code, numerically similar embeddings will correspond to on-the-ground similarities. Complicated
+                  comparisons become a matter of simple arithmetic.
                 </p>
               </div>
               <figure class="aef-figure">
@@ -768,33 +706,14 @@
                 </figcaption>
               </figure>
               <div class="radar-prose">
-                <h4>What it leaves out</h4>
                 <p>
-                  The 64 numbers mean nothing one at a time. Only the whole set can be compared.
-                  <a
-                    class="ref"
-                    href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Reference: Google Earth Engine catalog: Satellite Embedding V1 (opens in a new tab)"
-                    title="Google Earth Engine catalog: Satellite Embedding V1"
-                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                  And there is one embedding per year, so it cannot show when in the year a plant greened or dropped its
-                  leaves. Our own <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span>
-                  series supply that timing.
+                  We use AlphaEarth to help identify broad habitat&mdash;floodplains, dams, mangroves&mdash;but it's not
+                  enough information on its own to reliably separate individual species. That's why we pair it with our
+                  own pass-by-pass <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span>
+                  series, to show our model both environmental context and exact seasonal timing.
                 </p>
               </div>
             </div>
-          </article>
-
-          <!-- The hand-off to chapter 02: the habits are changes, so the readings must repeat. -->
-          <article aria-labelledby="oneimage-title">
-            <h3 id="oneimage-title">One image is not enough</h3>
-            <p>
-              Every habit in this chapter is a change: leaves dropped, stems still green, a frame that stays while the
-              grass dies back. No single image shows a change. A satellite has to come back to the same pixel through
-              the year, and how often it does is the next chapter.
-            </p>
           </article>
         </div>
         <nav class="chapter-pager" aria-label="Chapters"><a class="btn btn-ghost" href="#how"><i class="ph ph-arrow-left" aria-hidden="true"></i>Back: How it works</a><a class="btn btn-ghost" href="#sensors" rel="next">Next: <span class="mono">02</span>&nbsp;Satellite coverage<i class="ph ph-arrow-right" aria-hidden="true"></i></a></nav>
