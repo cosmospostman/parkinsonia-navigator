@@ -87,8 +87,8 @@
     <link rel="preload" href="./assets/inter-latin-var-Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Linked here, not imported by the script, so the first paint is already styled
          (in the dev server too, where script-imported CSS arrives only after the script runs). -->
-    <script type="module" crossorigin src="./assets/marketing-CN67eRMa.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/marketing-M-J1l2A6.css">
+    <script type="module" crossorigin src="./assets/marketing-1wofkxaQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/marketing-suuy3ja6.css">
   </head>
   <body>
     <header class="mk-nav">
@@ -719,22 +719,28 @@
              Pass times and visit counts are our own, from public/mitchell_2025_swaths.json:
                optical 10:32 to 11:01 am AEST (345 passes), radar 5:52 to 6:08 am (79 passes);
                per 10 km block, optical on 88 days (median) to 159 (max), radar 30 (median). -->
+        <figure class="coverage-globe">
+          <div class="coverage-globe-stage" id="coverage-globe"></div>
+        </figure>
+
         <div class="coverage">
           <div class="coverage-beat">
             <p>
-              Europe's fleet of Sentinel satellites images northern Australia every few days in a
-              &ldquo;lawnmower&rdquo; pattern. Each satellite circles from pole to pole while the Earth turns
-              underneath, so every lap crosses a fresh strip of country. The orbits keep step with the sun, so a
-              satellite passes over any one place at the same time of day, every time: mid-morning for the optical
-              satellites, and dawn or dusk for the radar.
-              <a
-                class="ref"
-                href="https://sentiwiki.copernicus.eu/web/s2-mission"
-                target="_blank"
-                rel="noopener"
-                aria-label="Reference: Copernicus SentiWiki, Sentinel-2 mission (opens in a new tab)"
-                title="Copernicus SentiWiki, Sentinel-2 mission"
-              ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              The European Union's Copernicus programme typically flies a pair each of
+              <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> satellites. Each pair
+              manages to image almost every square inch of Earth's landmass. All of Australia&mdash;from your backyard,
+              to the most remote, long-forgotten cattle water, to the far reaches of whoop whoop&mdash;is seen by a
+              Sentinel satellite every few days on a strict schedule as it continually flies from pole to pole.
+            </p>
+            <p>
+              <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> fly slightly different
+              orbits, due to how their respective sensors work. <span class="nobreak">Sentinel-1</span>'s radar is like
+              a giant spotlight that illuminates the ground it images, and it flies closer to the ground for a stronger
+              return signal. The radar alone draws about 4.4&nbsp;kW of electrical power while scanning (that's two
+              standard Australian household kettles' worth) in addition to other onboard systems. It orbits 700&nbsp;km
+              above the twilight zone between day and night, where its solar panels can constantly point at the sun,
+              crossing the equator around dawn as it descends from the North Pole to the South, and again at dusk as it
+              ascends on the other side of the planet.
               <a
                 class="ref"
                 href="https://sentiwiki.copernicus.eu/web/s1-mission"
@@ -745,37 +751,33 @@
               ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
             </p>
             <p>
-              Each pass records one strip, and each satellite works through the same pattern of strips on a fixed cycle.
-              Two satellites of each type fly half an orbit apart, so the same spot is imaged twice as often.
-              Neighbouring strips overlap, so some country is seen more often than the timetable promises.
-            </p>
-            <p>
-              Satellite visits this frequent let us notice subtle seasonal changes, such as vegetation green-up and
-              dry-off. In 2025, a typical 10&nbsp;km block of the Mitchell catchment was photographed on 88 days and
-              scanned by radar about 30 times. Every radar pass in our 2025 record came from one satellite,
-              <span class="nobreak">Sentinel-1</span>A, which retraces each strip every 12 days.
-            </p>
-            <p>
-              The entire Sentinel imagery collection, dating back to the first launch in 2014,
+              <span class="nobreak">Sentinel-2</span>'s optical sensor only images ground covered in sunlight, and flies
+              slightly higher to avoid the distortion of a wide-angle lens. Each lap around the Earth, from the North
+              Pole to the South Pole, is calibrated to pass the equator at 10:30&nbsp;am local time: nice and bright in
+              the mid-morning sunshine, but early enough to avoid afternoon cloud buildup. The camera turns off as it
+              flies through the night on the return path from South to North, this time passing the equator at
+              10:30&nbsp;pm.
               <a
                 class="ref"
-                href="https://defence-industry-space.ec.europa.eu/sentinel-1a-concludes-its-mission-leaving-lasting-legacy-copernicus-2026-06-30_en"
+                href="https://sentiwiki.copernicus.eu/web/s2-mission"
                 target="_blank"
                 rel="noopener"
-                aria-label="Reference: European Commission, Sentinel-1A concludes its mission (opens in a new tab)"
-                title="European Commission, Sentinel-1A concludes its mission"
+                aria-label="Reference: Copernicus SentiWiki, Sentinel-2 mission (opens in a new tab)"
+                title="Copernicus SentiWiki, Sentinel-2 mission"
               ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-              is freely available to everybody.
-              <a
-                class="ref"
-                href="https://www.copernicus.eu/en/faq"
-                target="_blank"
-                rel="noopener"
-                aria-label="Reference: Copernicus, frequently asked questions (opens in a new tab)"
-                title="Copernicus, frequently asked questions"
-              ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-              Since it began, the European Union has committed more than €13&nbsp;billion to Copernicus, the programme
-              the satellites belong to.
+            </p>
+            <p>
+              The satellites fly a &ldquo;lawnmower&rdquo; pattern, imaging strips 250&nbsp;km and 290&nbsp;km wide, for
+              <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> respectively. This
+              means they need 175 and 143 orbits for complete coverage at the equator (~40,000&nbsp;km circumference,
+              plus a tiny bit of orbital overlap). Flying at over 7&nbsp;km per second, one orbit takes about
+              100&nbsp;minutes; 12 or 10 days to fly the complete cycle before returning to the exact same place. The
+              second satellite effectively halves the revisit time to 6 or 5 days or better, as locations away from the
+              equator will see more overlap as strips converge over the poles.
+            </p>
+            <p>
+              We have historical Sentinel imagery dating back to 2017, when the mission finished ramping up to its
+              current level of delivery. It's a goldmine of remote sensing data, funded to more than €13&nbsp;billion
               <a
                 class="ref"
                 href="https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Securing_operational_EU_funding_for_GMES_Copernicus"
@@ -784,6 +786,7 @@
                 aria-label="Reference: European Space Agency, Securing operational EU funding for GMES Copernicus (opens in a new tab)"
                 title="European Space Agency, Securing operational EU funding for GMES Copernicus"
               ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              and published for free,
               <a
                 class="ref"
                 href="https://www.copernicus.eu/en/faq"
@@ -792,6 +795,8 @@
                 aria-label="Reference: Copernicus, frequently asked questions (opens in a new tab)"
                 title="Copernicus, frequently asked questions"
               ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              courtesy of the European taxpayer. So make sure to shout a beer to the next backpacker you meet, and thank
+              them for funding a science programme of such enormous public benefit.
             </p>
           </div>
           <div class="coverage-table">
@@ -799,22 +804,11 @@
                  S1 12 days / 175 orbits = 98.7 min. Pixel: S2 by band (see chapter 01's table);
                  S1 is the 10 m radiometrically terrain-corrected product we read. The Mitchell rows
                  are our own 2025 records (sources above). -->
-            <div class="bands-wrap" tabindex="0" role="region" aria-label="Sentinel-2 and Sentinel-1 side by side">
+            <div class="bands-wrap" tabindex="0" role="region" aria-label="Sentinel-1 and Sentinel-2 side by side">
               <table class="bands sensors-compare">
                 <thead>
                   <tr>
                     <td></td>
-                    <th scope="col">
-                      <span class="coverage-key coverage-key-s2" aria-hidden="true"></span> <span class="nobreak"
-                      >Sentinel-2</span>, optical <a
-                        class="ref"
-                        href="https://sentiwiki.copernicus.eu/web/s2-mission"
-                        target="_blank"
-                        rel="noopener"
-                        aria-label="Reference: Copernicus SentiWiki, Sentinel-2 mission (opens in a new tab)"
-                        title="Copernicus SentiWiki, Sentinel-2 mission"
-                      ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-                    </th>
                     <th scope="col">
                       <span class="coverage-key coverage-key-s1" aria-hidden="true"></span> <span class="nobreak"
                       >Sentinel-1</span>, radar <a
@@ -826,66 +820,77 @@
                         title="Copernicus SentiWiki, Sentinel-1 mission"
                       ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
                     </th>
+                    <th scope="col">
+                      <span class="coverage-key coverage-key-s2" aria-hidden="true"></span> <span class="nobreak"
+                      >Sentinel-2</span>, optical <a
+                        class="ref"
+                        href="https://sentiwiki.copernicus.eu/web/s2-mission"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Reference: Copernicus SentiWiki, Sentinel-2 mission (opens in a new tab)"
+                        title="Copernicus SentiWiki, Sentinel-2 mission"
+                      ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">Altitude</th>
-                    <td>786&nbsp;km</td>
                     <td>693&nbsp;km</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">One lap of the Earth</th>
-                    <td>About 101&nbsp;min</td>
-                    <td>About 99&nbsp;min</td>
+                    <td>786&nbsp;km</td>
                   </tr>
                   <tr>
                     <th scope="row">Mitchell flyover window (2025)</th>
-                    <td>10:32 to 11:01&nbsp;am</td>
                     <td>5:52 to 6:08&nbsp;am</td>
+                    <td>10:32 to 11:01&nbsp;am</td>
                   </tr>
                   <tr>
                     <th scope="row">Strip width</th>
-                    <td>290&nbsp;km</td>
                     <td>250&nbsp;km</td>
+                    <td>290&nbsp;km</td>
                   </tr>
                   <tr>
-                    <th scope="row">Pixel</th>
-                    <td>10, 20 or 60&nbsp;m, by band</td>
-                    <td>10&nbsp;m</td>
+                    <th scope="row">One lap of the Earth</th>
+                    <td>About 99&nbsp;min</td>
+                    <td>About 101&nbsp;min</td>
                   </tr>
                   <tr>
-                    <th scope="row">Retraces its path</th>
-                    <td>10 days</td>
-                    <td>12 days</td>
+                    <th scope="row">Full cycle</th>
+                    <td>175 orbits in 12 days</td>
+                    <td>143 orbits in 10 days</td>
                   </tr>
                   <tr>
                     <th scope="row">Revisit, two satellites</th>
-                    <td>5 days</td>
                     <td>6 days</td>
+                    <td>5 days</td>
                   </tr>
                   <tr>
-                    <th scope="row">Days seen, typical 10&nbsp;km block of the Mitchell, 2025</th>
-                    <td>88 (up to 159)</td>
+                    <th scope="row">Pixel</th>
+                    <td>10&nbsp;m</td>
+                    <td>10, 20 or 60&nbsp;m, by band</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Days seen, typical 10&nbsp;km block of the Mitchell (2025)</th>
                     <td>About 30</td>
+                    <td>88 (up to 159 in overlap)</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+            <p class="coverage-note">
+              Where neighbouring strips overlap, a block is seen up to twice as often&mdash;and in 2025 a bonus third
+              <span class="nobreak">Sentinel-2</span> satellite (<span class="nobreak">2A</span> on an extended mission)
+              pushed some Mitchell blocks to 159 days. Every 2025 radar pass came from
+              <span class="nobreak">Sentinel-1</span>A alone.
+            </p>
           </div>
         </div>
-
-        <figure class="coverage-globe">
-          <div class="coverage-globe-stage" id="coverage-globe"></div>
-        </figure>
         <nav class="chapter-pager" aria-label="Chapters"><a class="btn btn-ghost" href="#reading" rel="prev"><i class="ph ph-arrow-left" aria-hidden="true"></i>Back: <span class="mono">01</span>&nbsp;Plant biology from space</a><a class="btn btn-ghost" href="#processing" rel="next">Next: <span class="mono">03</span>&nbsp;Our software model<i class="ph ph-arrow-right" aria-hidden="true"></i></a></nav>
       </section>
 
       <section id="processing" class="band chapter" data-chapter aria-labelledby="processing-title">
         <p class="eyebrow"><span class="mono">03</span> · Our software model</p>
-        <h2 id="processing-title" tabindex="-1">
-          Every pass of the year, stacked into a record for every 10&nbsp;m pixel
-        </h2>
+        <h2 id="processing-title" tabindex="-1">Turning a year of passes into a weed map</h2>
         <!-- Sources:
              Our own data, 2025, one 960 m patch on the Flinders River plain (AEF place
                qld-flinders, tile 54KVF): scripts/export_marketing_patch.py writes
@@ -905,16 +910,14 @@
         <div class="proc">
           <article class="proc-beat" id="model">
             <p>
-              <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> observations are
-              pictures. We take the entire year's worth of pictures, cut them into individual pixels (each 10&nbsp;m
-              across), and sort them by date to make an annual time series of all observations at each point. Here is a
-              patch 960&nbsp;m across on the Flinders River plain, with its 112
-              <span class="nobreak">Sentinel-2</span> dates and 30 <span class="nobreak">Sentinel-1</span> dates of
-              2025.
+              Over the course of a year, the Sentinel satellites capture more than a hundred snapshots of every
+              10&nbsp;m square of northern Australia&mdash;billions of pixels, each with its own week-by-week diary of
+              colour, plant chemistry and radar texture.
             </p>
             <p>
-              In the <span class="nobreak">Sentinel-2</span> collection, we discard observations with cloud or shadow.
-              Radar is not impeded by cloud,
+              For every pixel, we stack its <span class="nobreak">Sentinel-2</span> and
+              <span class="nobreak">Sentinel-1</span> passes in date order, discarding any optical pass obscured by
+              cloud or shadow while radar sees straight through,
               <a
                 class="ref"
                 href="https://www.earthdata.nasa.gov/sensors/sentinel-1-c-sar"
@@ -923,27 +926,27 @@
                 aria-label="Reference: NASA Earthdata, Sentinel-1 C-SAR (opens in a new tab)"
                 title="NASA Earthdata, Sentinel-1 C-SAR"
               ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-              so it reads on every pass. What is left, in date order, is each pixel's record of its year. The drawing
-              stacks that record for one pixel: its clear <span class="nobreak">Sentinel-2</span> passes, its
-              <span class="nobreak">Sentinel-1</span> passes and its AlphaEarth summary, with
+              so every radar pass counts. The diagram below shows that full-year stack for a single pixel&mdash;its
+              clear <span class="nobreak">Sentinel-2</span> passes, its all-weather
+              <span class="nobreak">Sentinel-1</span> passes, and its annual AlphaEarth summary&mdash;with
               <span class="scene-link" data-scene="MODEL weed">the score the model gives it</span> on top.
             </p>
             <!-- The Satellite view's shell comes here from chapter 01 while this chapter is open
                  (marketing.ts), on its Model view. -->
             <div class="spec-slot" id="model-slot"></div>
             <p>
-              As the country dries, the
-              <span class="scene-link" data-scene="VV grass dry">radar echo fades</span> almost everywhere, but
-              <span class="scene-link" data-scene="VV weed dry">parkinsonia stays a little brighter</span> than the
-              weed-free ground. The likely reason is its
-              <a href="#radar-title">stems and branches, which go on sending radar back</a>
-              after the grass has cured. No single observation is enough to tell the story. We need to see the whole
-              year unfold.
+              As the country dries out, the
+              <span class="scene-link" data-scene="VV grass dry">radar echo fades</span> across most of the plain, while
+              <span class="scene-link" data-scene="VV weed dry">parkinsonia stays noticeably brighter</span> than
+              weed-free ground&mdash;its
+              <a href="#radar-title">woody stems and branches keep scattering radar back</a>
+              long after the grass has cured. No single pass is enough to separate them reliably; we need to watch the
+              whole year unfold.
             </p>
             <p>
-              We feed each pixel's whole year into a Temporal Attention Model. &ldquo;Temporal&rdquo; because it takes
-              the readings in date order. &ldquo;Attention&rdquo; because it learns for itself which times of the year
-              matter,
+              We feed each pixel's full-year stack&mdash;alongside its AlphaEarth embedding&mdash;into a Temporal
+              Attention Model. &ldquo;Temporal&rdquo; because it reads the observations in date order;
+              &ldquo;Attention&rdquo; because it learns for itself which moments of the year matter most,
               <a
                 class="ref"
                 href="https://openaccess.thecvf.com/content_CVPR_2020/html/Garnot_Satellite_Image_Time_Series_Classification_With_Pixel-Set_Encoders_and_Temporal_CVPR_2020_paper.html"
@@ -952,10 +955,10 @@
                 aria-label="Reference: Garnot et al. 2020, Satellite image time series classification with pixel-set encoders and temporal self-attention (opens in a new tab)"
                 title="Garnot et al. 2020, Satellite image time series classification with pixel-set encoders and temporal self-attention"
               ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
-              and how changes such as drying relate to one another across the year. Alongside that record it reads the
-              pixel's AlphaEarth embedding for the year. We taught ours with pixels where a weed was confirmed, and
-              pixels where it was confirmed absent. For every pixel it returns a weed probability score from 0 to 100
-              for each of the three weeds. Painted back onto the ground they came from, the scores are the map.
+              and how seasonal shifts like drying and green-up relate to one another. We train the model on confirmed
+              ground-truth pixels&mdash;known infestations and verified weed-free country&mdash;and for every 10&nbsp;m
+              pixel it outputs a probability score from 0 to 100 for each of our three target weeds. Painted back onto
+              the ground they came from, those scores are the map.
             </p>
           </article>
         </div>
@@ -1033,10 +1036,12 @@
             <p>
               The Flinders River catchment covers 109,716&nbsp;km², or about 1.1&nbsp;billion 10&nbsp;m pixels. Flying
               all of it by helicopter, on survey lines 500&nbsp;m apart, might cost $4&nbsp;million, burn
-              200,000&nbsp;litres of fuel, and take nearly two years of flying. Our weed distribution maps highlight
-              infestations as small as a couple of trees, across the entire catchment. Land managers can survey priority
-              areas first, or add them to flights already planned, such as mustering. And in the bigger picture, a
-              catchment-wide view helps coordinate a catchment-wide response.
+              200,000&nbsp;litres of fuel, and take nearly two years of flying.
+            </p>
+            <p>
+              Our weed distribution maps highlight infestations as small as a couple of trees across the entire
+              catchment. Land managers can survey priority areas first, or add them to flights already planned, such as
+              mustering. And in the bigger picture, a catchment-wide view helps coordinate a catchment-wide response.
             </p>
           </article>
         </div>

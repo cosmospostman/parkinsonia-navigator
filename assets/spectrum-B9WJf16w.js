@@ -1,4 +1,4 @@
-import{x as xo}from"./marketing-CN67eRMa.js";const rs=`<!-- The Satellite view's markup, one copy for both pages that show it: spectrum.ts parses it and mounts it
+import{x as xo}from"./marketing-1wofkxaQ.js";const rs=`<!-- The Satellite view's markup, one copy for both pages that show it: spectrum.ts parses it and mounts it
      (spectrum.html's harness and chapter 01 of marketing.html). The script gives the shell its layout, as
      data-layout on the shell itself, and fills the spot list from its presets. -->
 <section class="spec-shell" aria-label="Sentinel-2 and Sentinel-1 interactive path tracer">
