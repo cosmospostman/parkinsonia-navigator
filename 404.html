@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="strict-origin" />
+    <script>
+      (() => {
+        const base = "/parkinsonia-navigator/";
+        const p = location.pathname;
+        if (!p.startsWith(base)) return;
+        const seg = p.slice(base.length).split("/")[0];
+        if (!seg || ["404","aef","assets","earth","hero","index","patch","previews","share"].includes(seg) || p === base + seg) return;
+        location.replace(base + seg + location.search + location.hash);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // The stored choice, else the system's theme. (Without script the page stays light.)
+      {
+        let t;
+        try {
+          t = localStorage.getItem("mk-theme");
+        } catch {}
+        if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      }
+      // Scripted, so one chapter shows from the first paint: the one the hash names or holds
+      // (#radar-title), else chapter 01. The rule is written here because it needs the hash
+      // (:target only applies late in loading). marketing.ts removes data-chapters when its
+      // hidden attributes take over; if it never loads, hashchange keeps the chapter links working.
+      // The rule uses display: none even where marketing.ts hides chapters "until found", and never
+      // applies to a chapter that has the attribute. Hidden first by content-visibility (the way
+      // until-found hides), a chapter stays out of reach of find in page in Chrome once it is
+      // hidden until found.
+      {
+        const html = document.documentElement;
+        html.dataset.chapters = "pending";
+        const pick = document.head.appendChild(document.createElement("style"));
+        const follow = () => {
+          let id = location.hash.slice(1);
+          try {
+            id = decodeURIComponent(id);
+          } catch {}
+          const ch = "section[data-chapter]";
+          const on = ':root[data-chapters="pending"]';
+          const rest = `${ch} ~ ${ch}`; // every chapter but 01
+          let hide = `${on} ${rest}`;
+          if (id) {
+            const t = `#${CSS.escape(id)}`;
+            const named = `:has(${ch}${t}, ${ch} ${t})`; // (:has cannot nest inside :has)
+            // While a hashed page is still parsing, its chapter may not exist yet: show none until it does.
+            const parsing = document.readyState === "loading";
+            hide = `${on}${named} ${ch}:not(${t}, :has(${t})), ${on}:not(${named}) ${parsing ? ch : rest}`;
+          }
+          pick.textContent = `${hide} { display: none; }`;
+        };
+        follow();
+        document.addEventListener("readystatechange", follow, { once: true });
+        addEventListener("hashchange", follow);
+      }
+    </script>
+    <title>Parkinsonia Navigator</title>
+    <meta
+      name="description"
+      content="We read every Sentinel-1 and -2 satellite pass to map woody weeds like prickly acacia, rubber vine and parkinsonia, stand by stand, across northern Australia."
+    />
+    <link rel="canonical" href="https://hello-mlj.net/parkinsonia-navigator/" />
+    <!-- Link previews. The image is a fixed, unhashed file (src/public/share, shipped by
+         vite.pages.config.ts), named by its full URL as the cards require. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Parkinsonia Navigator" />
+    <meta
+      property="og:description"
+      content="We read every Sentinel-1 and -2 satellite pass to map woody weeds like prickly acacia, rubber vine and parkinsonia, stand by stand, across northern Australia."
+    />
+    <meta property="og:url" content="https://hello-mlj.net/parkinsonia-navigator/" />
+    <meta
+      property="og:image"
+      content="https://hello-mlj.net/parkinsonia-navigator/share/parkinsonia-navigator-1200x630.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Map of the Flinders River catchment. Parkinsonia scores for 2025 are painted over it, and the higher scores follow the rivers and creeks."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- The "P" square of the product logo, redrawn as pixel art at each size (dithered on purpose). -->
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16-BKEMP6Bj.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32-DXvfMwLV.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192-CYjhfZFt.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512-CYSGhWLP.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon-BIGQg4bZ.png" />
+    <!-- The UI font, fetched from the start rather than once the CSS asking for it has loaded.
+         The build points this at the same hashed file as the CSS, and the dev server (vite.config.ts)
+         at the same /@fs/ URL, so it downloads once. -->
+    <link rel="preload" href="./assets/inter-latin-var-Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Linked here, not imported by the script, so the first paint is already styled
+         (in the dev server too, where script-imported CSS arrives only after the script runs). -->
+    <script type="module" crossorigin src="./assets/marketing-DAOgaE1k.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/marketing-CkQsg9iC.css">
+  </head>
+  <body>
+    <header class="mk-nav">
+      <a class="wordmark" href="#top"><img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAACYElEQVR42u2boU/DQBjFKcGhSAgWORQhCCQCNSBjUwS5oAh/AHb7A1CoKYJEMggwhUAiFoICB5aQoNDF9V6THr22165hv6eul+ulefney/uubRCG4QywYxYKIAiCysScXgS7bXNxd23GO3tTNa++TAUhMQgqFYHqLQiC/Hq2wdf6sp9H5sPbIRWExCBoEh5URg7yBXIQEoMgctBf/rKxbsZPY//zFfoROQiJQVANclBWHB1Gw6utzWjcnl9IXL798WZuXVxKXKP36vrRxWW6TxUAHoTEIKhmOciTnoc/39G4c3qW7iPia2GrnX8fPAiJQVBdEXsvVkqfZck1TvuPn00OWl2JxvfLjWjc7B6YfKR7eur7qCAkBkEVepANnvSs+SXz/uI1uo/2cSNf51BUEBKDoMl4UEZ9usyrXzjlIMv86OXV5KBWI9nXCjwnFYTEIKgGHuTiO1lzk0sOcoCec8fOgx4e/TwnOQiJQVC9clARZD0PWl9L9R3F4OvTXMiZka/npIKQGARNyINKhksOasrZszXjFPEdKgiCIOj/eJDmF/UFS65xQezbH5f9i8xTQUgMgurrQUX0PDg3Y+mnYj2Ubb3C9r2P7RzHl09RQUgMgqpC/BvFm2G6L7j8F6q91bt5n6Xv0Tv73dx7Zobt/4x+P3F52OtRQUgMgibhQfqdtCeoB8V6ruOT6jwoI/hnFYlBEARBEARBEDkod78j/3npey79zjAGPZex9EfkICQGQXjQtAAPQmIQBEEQBEEQNBWw/zdfs3NiKgiCIIhejF4MIDEIKtODABUEQRBUMX4B0NIxX+FCVyUAAAAASUVORK5CYII="
+          alt=""
+          width="24"
+          height="24"
+          decoding="async"
+        />Parkinsonia Navigator</a>
+      <!-- One nav at every width. Narrow: the list is a popover behind the menu button and
+           the chapters are listed in it under a plain label. Wide (marketing.ts adds is-wide): the list
+           sits inline and the chapters become a popover under "How it works". -->
+      <nav aria-label="Sections">
+        <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu" aria-label="Menu">
+          <i class="ph ph-list" aria-hidden="true"></i><i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#species">Target species</a></li>
+          <li class="nav-dropdown">
+            <span class="nav-group-label">How it works</span>
+            <button
+              class="dropdown-trigger"
+              type="button"
+              popovertarget="chapter-menu"
+              aria-controls="chapter-menu"
+              aria-expanded="false"
+            >
+              How it works <i class="ph ph-caret-down" aria-hidden="true"></i>
+            </button>
+            <ul id="chapter-menu" class="chapter-menu">
+              <li><a href="#reading"><span class="mono">01</span> <span class="chapter-text"><span class="chapter-name">Plant biology from space</span> <span class="chapter-blurb">How we use satellites to observe seasonal plant behaviour.</span></span></a></li>
+<li><a href="#sensors"><span class="mono">02</span> <span class="chapter-text"><span class="chapter-name">Satellite coverage</span> <span class="chapter-blurb"><span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> regularly scan all of northern Australia.</span></span></a></li>
+<li><a href="#processing"><span class="mono">03</span> <span class="chapter-text"><span class="chapter-name">Our software model</span> <span class="chapter-blurb">Using terabytes of satellite imagery to identify woody weeds.</span></span></a></li>
+<li><a href="#catchment"><span class="mono">04</span> <span class="chapter-text"><span class="chapter-name">Catchment maps</span> <span class="chapter-blurb">High-resolution weed detection at continent scale.</span></span></a></li>
+            </ul>
+          </li>
+          <li><a href="#purchase">Purchase a Reading</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme">
+        <i class="ph ph-moon" aria-hidden="true"></i><i class="ph ph-sun" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <main class="mk" id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Continent-scale woody weed mapping</p>
+          <h1 id="hero-title">
+            <span>Weeds follow water.</span>
+            <span>We follow weeds.</span>
+            <span class="heat-text">Everywhere.</span>
+          </h1>
+          <p class="hero-lede">
+            Woody weeds like prickly acacia, rubber vine and parkinsonia have their own subtle rhythm of green-up and
+            dry-off, distinct from native vegetation. We read every <span class="nobreak">Sentinel-1</span> and&nbsp;-2
+            satellite pass of the year to map them, stand by stand, across northern Australia.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#purchase">Purchase a Reading</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+        </div>
+        <!-- The rubber vine preview, or a station's when the path names one (/parkinsonia-navigator/<label>,
+             docs/design/MARKETING-PREVIEW.md): marketing.ts mounts it. -->
+        <div class="hero-art" id="hero-art"></div>
+      </section>
+
+      <dl class="facts">
+        <div>
+          <dt>Target species</dt>
+          <dd>3+</dd>
+          <dd class="fact-note">Weeds of National Significance</dd>
+        </div>
+        <div>
+          <dt>Resolution</dt>
+          <dd>10&nbsp;m</dd>
+          <dd class="fact-note">Clearly identifies problem patches</dd>
+        </div>
+        <div>
+          <dt>Imagery sources</dt>
+          <dd>3</dd>
+          <dd class="fact-note">
+            ESA <span class="nobreak">Sentinel-1</span> (Radar)<br />ESA <span class="nobreak">Sentinel-2</span>
+            (Optical)<br />Google AlphaEarth (Embeddings)
+          </dd>
+        </div>
+        <div>
+          <dt>Annual coverage</dt>
+          <dd>2017–present</dd>
+          <dd class="fact-note">Tracks spread over time</dd>
+        </div>
+      </dl>
+
+      <section id="species" class="band species" aria-labelledby="species-title">
+        <p class="eyebrow">Target species</p>
+        <h2 id="species-title">Three Weeds of National Significance</h2>
+        <!-- Seasonal transformation, sources:
+             Parkinsonia: van Klinken et al. 2009, Biology of Australian Weeds 54,
+               Plant Protection Quarterly 24(3), p. 105 (leaflets shed in drought; stem photosynthesis).
+             Rubber vine: Tomley 1995, Biology of Australian Weeds 26, Plant Protection
+               Quarterly 10(4), p. 126 (leaf loss at seasonally dry sites, reshoots after rain,
+               minimal loss on permanent water); Karumba figures are our own 2025 measurement.
+             Impact sentences, same three sources: parkinsonia thickets, water access and
+               mustering costs (2009, pp. 108-109); rubber vine toxicity,
+               40 m smothering, mustering costs and carrying capacity (1995, pp. 125, 127);
+               prickly acacia grass loss, mustering and water access (2003, p. 1).
+             Prickly acacia: CRC Weed Management, Weed Management Guide: Prickly acacia, 2003,
+               pp. 1-2 (most leaf fall June to November; halves grassland productivity at medium density).
+             Weakness / Resistance: Business Queensland invasive plant pages (parkinsonia,
+               rubber vine, prickly acacia), read 18 Nov 2026. Parkinsonia drought tolerance, fire
+               releasing seed dormancy and reshooting from the root crown: van Klinken et al. 2009,
+               pp. 105-107.
+             Parkinsonia tagline (water table, dammed watercourses) and reproducing by the
+               second summer: Weeds Australia profile,
+               weeds.org.au/profiles/parkinsonia-jerusalem-thorn, read 27 Nov 2026.
+             Prickly acacia roots, leaf fall and pasture: Mackey 1997, Biology of Australian
+               Weeds 29, Plant Protection Quarterly 12(1), pp. 7-17 (deep taproot with branching
+               surface lateral roots; competition with grass for topsoil moisture; 75% of leaves
+               can fall by the end of the dry season, with new leaves within days of rain; a 25-30%
+               canopy cover halves pasture production). An extensive root system is also in the
+               Plants For A Future page for Vachellia nilotica. That the roots reach beyond the
+               canopy is our inference from the canopy cover figure, not a sourced statement.
+             Trojan Pod (nutritious pods, at least 40% of seed viable after excretion): the
+               2003 Weed Management Guide.
+             Rubber vine erosion: our inference, not a sourced statement. Tomley 1995 gives the
+               smothering (up to 40 m) and the loss of pasture grasses; no source read attributes
+               erosion to the vine. -->
+        <ul class="weeds">
+          <li>
+            <article class="weed-card" data-type="shrub">
+              <header>
+                <h3>Parkinsonia</h3>
+                <p class="type"><i class="ph ph-plant" aria-hidden="true"></i>Shrub</p>
+              </header>
+              <img
+                src="./assets/parkinsonia-960-CPpGRfd4.webp"
+                srcset="./assets/parkinsonia-480-BSoY8eik.webp 480w, ./assets/parkinsonia-960-CPpGRfd4.webp 960w"
+                sizes="(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw"
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                alt="Parkinsonia in flower: thin green stems, yellow flowers and hanging pods, with cattle on dry grassland behind."
+              >
+              <p class="latin"><i>Parkinsonia aculeata</i></p>
+              <div>
+                <p>
+                  A thorny shrub that forms impenetrable thickets along creeks and dams, cutting off stock from water.
+                </p>
+                <p class="seen">
+                  <span>Signature move: Explosive Shoot</span>
+                  Floodwaters carry seed pods to new country, and seedlings can reproduce by their second summer.
+                </p>
+                <p class="seen">
+                  <span>Seasonal transformation</span>
+                  Sheds its tiny leaflets in drought to save water, while its stems keep photosynthesising and stay
+                  green after the grass has cured.
+                  <a
+                    class="ref"
+                    href="https://era.dpi.qld.gov.au/id/eprint/8405/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Reference: van Klinken et al. 2009, The biology of Australian weeds: Parkinsonia aculeata (opens in a new tab)"
+                    title="van Klinken et al. 2009, The biology of Australian weeds: Parkinsonia aculeata"
+                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                </p>
+              </div>
+              <dl class="stats">
+                <div>
+                  <dt><i class="ph ph-lightning" aria-hidden="true"></i>Weakness</dt>
+                  <dd>
+                    <ul>
+                      <li>Slow, hot grass fires kill seedlings</li>
+                      <li>Basal bark spray (stems up to 15&nbsp;cm)</li>
+                      <li>A seed beetle, <i>Penthobruchus germaini</i></li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <i class="ph ph-shield" aria-hidden="true"></i>Resistance
+                    <a
+                      class="ref"
+                      href="https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/plants/invasive/restricted/parkinsonia"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="Reference: Business Queensland, Parkinsonia control (opens in a new tab)"
+                      title="Business Queensland, Parkinsonia control"
+                    ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                  </dt>
+                  <dd>
+                    <ul>
+                      <li>Highly drought-tolerant</li>
+                      <li>Fire activates dormant seeds</li>
+                      <li>Mechanical clearing: damaged trees reshoot from the root crown</li>
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              <p class="tagline">Dense infestations can lower the water table and dam up watercourses</p>
+            </article>
+          </li>
+          <li>
+            <article class="weed-card" data-type="vine">
+              <header>
+                <h3>Rubber vine</h3>
+                <p class="type"><i class="ph ph-flower" aria-hidden="true"></i>Vine</p>
+              </header>
+              <img
+                src="./assets/rubber-vine-960-BfB6h0jR.webp"
+                srcset="./assets/rubber-vine-480-DUhdBhiq.webp 480w, ./assets/rubber-vine-960-BfB6h0jR.webp 960w"
+                sizes="(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw"
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                alt="Rubber vine in flower, its pink trumpet flowers and glossy leaves smothering a fence line."
+              >
+              <p class="latin"><i>Cryptostegia grandiflora</i></p>
+              <div>
+                <p>
+                  A poisonous vine that sprawls to smother both native pasture and riverbank trees, climbing up to
+                  40&nbsp;m into the canopy.
+                </p>
+                <p class="seen">
+                  <span>Signature move: Erosion</span>
+                  With grass and trees both smothered, little is left to hold topsoil and river banks together through
+                  the wet season.
+                </p>
+                <p class="seen">
+                  <span>Seasonal transformation</span>
+                  Away from permanent water, it drops its leaves as the soil dries.
+                  <a
+                    class="ref"
+                    href="https://caws.org.nz/PPQ8910/PPQ%2010-4%20pp122-130%20Tomley.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Reference: Tomley 1995, The biology of Australian weeds: Cryptostegia grandiflora (opens in a new tab)"
+                    title="Tomley 1995, The biology of Australian weeds: Cryptostegia grandiflora"
+                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                  At Karumba, we measured a dry-season greenness drop of two thirds while the radar echo from its woody
+                  skeleton barely moved.
+                </p>
+              </div>
+              <dl class="stats">
+                <div>
+                  <dt><i class="ph ph-lightning" aria-hidden="true"></i>Weakness</dt>
+                  <dd>
+                    <ul>
+                      <li>Rust fungus and leaf moth, together with repeated fire</li>
+                      <li>Foliar spray (plants under 2&nbsp;m)</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <i class="ph ph-shield" aria-hidden="true"></i>Resistance
+                    <a
+                      class="ref"
+                      href="https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/plants/invasive/restricted/rubber-vine"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="Reference: Business Queensland, Rubber vine control (opens in a new tab)"
+                      title="Business Queensland, Rubber vine control"
+                    ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                  </dt>
+                  <dd>
+                    <ul>
+                      <li>Biocontrol alone rarely kills established plants</li>
+                      <li>Grazing: its leaves are toxic to horses and cattle</li>
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              <p class="tagline">Its lightweight seeds spread by both wind and water</p>
+            </article>
+          </li>
+          <li>
+            <article class="weed-card" data-type="tree">
+              <header>
+                <h3>Prickly acacia</h3>
+                <p class="type"><i class="ph ph-tree" aria-hidden="true"></i>Tree</p>
+              </header>
+              <img
+                src="./assets/prickly-acacia-960-CfJvBWjS.webp"
+                srcset="./assets/prickly-acacia-480-wuk0ykLx.webp 480w, ./assets/prickly-acacia-960-CfJvBWjS.webp 960w"
+                sizes="(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw"
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                alt="Prickly acacia with white thorns and yellow ball flowers, spreading across open grass plains."
+              >
+              <p class="latin"><i>Vachellia nilotica</i></p>
+              <div>
+                <p>
+                  A tree covered in gnarly spikes up to 5&nbsp;cm long. Rapidly clogs dams and turns lush grasslands
+                  into barren thorny desert.
+                </p>
+                <p class="seen">
+                  <span>Signature move: Grand Theft Hydro</span>
+                  Lateral roots extend well beyond the canopy and steal soil moisture from surrounding grass.
+                </p>
+                <p class="seen">
+                  <span>Signature move: Trojan Pod</span>
+                  Cattle eat the nutritious pods; some viable seed is spread in their dung.
+                </p>
+                <p class="seen">
+                  <span>Seasonal transformation</span>
+                  Drops most of its leaves by the end of the dry season; new leaves shoot within days of rain. And with
+                  thinned pasture, less grass greens up around it in the wet.
+                  <a
+                    class="ref"
+                    href="https://caws.org.nz/PPQ1112/PPQ%2012-1%20pp%20007-17%20Mackey.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Reference: Mackey 1997, The biology of Australian weeds: Acacia nilotica (opens in a new tab)"
+                    title="Mackey 1997, The biology of Australian weeds: Acacia nilotica"
+                  ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                </p>
+              </div>
+              <dl class="stats">
+                <div>
+                  <dt><i class="ph ph-lightning" aria-hidden="true"></i>Weakness</dt>
+                  <dd>
+                    <ul>
+                      <li>Grubbing, ploughing or chain pulling</li>
+                      <li>Basal bark, cut stump or soil-applied herbicide</li>
+                      <li>A seed beetle, <i>Bruchidius sahlbergi</i></li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <i class="ph ph-shield" aria-hidden="true"></i>Resistance
+                    <a
+                      class="ref"
+                      href="https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/plants/invasive/restricted/prickly-acacia"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="Reference: Business Queensland, Prickly acacia control (opens in a new tab)"
+                      title="Business Queensland, Prickly acacia control"
+                    ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                  </dt>
+                  <dd>
+                    <ul>
+                      <li>Fire, once past the seedling stage</li>
+                      <li>Grazing: cattle spread the seed</li>
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              <p class="tagline">Seeds and seedlings will rapidly sprout up after adult trees are cleared</p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section id="how" class="band" aria-labelledby="how-title">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">How we detect woody weeds from space, in four chapters</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-n mono">01</span>
+            <h3><a href="#reading">Plant biology from space</a></h3>
+            <p>
+              How we use satellites to observe seasonal plant behaviour.
+            </p>
+          </li>
+<li>
+            <span class="step-n mono">02</span>
+            <h3><a href="#sensors">Satellite coverage</a></h3>
+            <p>
+              <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> regularly scan all of northern Australia.
+            </p>
+          </li>
+<li>
+            <span class="step-n mono">03</span>
+            <h3><a href="#processing">Our software model</a></h3>
+            <p>
+              Using terabytes of satellite imagery to identify woody weeds.
+            </p>
+          </li>
+<li>
+            <span class="step-n mono">04</span>
+            <h3><a href="#catchment">Catchment maps</a></h3>
+            <p>
+              High-resolution weed detection at continent scale.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="reading" class="band chapter" data-chapter aria-labelledby="reading-title">
+        <p class="eyebrow"><span class="mono">01</span> · Plant biology from space</p>
+        <h2 id="reading-title" tabindex="-1">A different way of seeing things</h2>
+        <!-- Chapter 01 explainer prose. Every reference icon links to the source of the
+             sentence it follows. A scene-link span names a scene of the diorama beside
+             it, and marketing.ts makes it a button where that diorama stays in view. -->
+        <div class="explain">
+          <article id="bridge">
+            <p>
+              Drone surveys see the world the same way people do: centimetre-scale aerial photos, sharp enough to
+              identify a weed from a single image. But flying drones is expensive: operator time, travel and equipment
+              costs make it impractical to cover entire river catchments, let alone the whole continent.
+            </p>
+            <p>
+              At 10 metres per pixel, Sentinel satellite imagery might seem like the wrong tool for the job—you can't
+              even make out a single bush. But the satellite view is different: it uses radar to &ldquo;feel&rdquo; for
+              woody structure. It captures leaf behaviour and plant health with infrared light that's invisible to human
+              eyes. And it takes new imagery every few days, allowing us to build up a year-long profile tracking
+              subtle, species-specific seasonal change.
+            </p>
+            <p>
+              Woody weeds often clump together, and they behave differently to grass and native vegetation. The Sentinel
+              satellite constellation is a European paparazzi crew relentlessly showing them to us in their best bright
+              flush in the wet, as denuded leafless skeletons in the dry, and at every moment in between.
+            </p>
+          </article>
+
+          <!-- The radar and optical articles, with the Satellite view (spectrum-shell.html, wired by
+               spectrum.ts) compact beside their prose. On a wide window one slot spans both articles and
+               the shell stays in view from the radar heading to the end of the optical article: as the
+               optical heading crosses the middle of the window, the drawing dissolves from the radar
+               article's scene into the optical article's. On a narrower or shorter window each article
+               has its own slot, and marketing.ts moves the one shell to the article the reader is in. It
+               mounts the shell as a slot nears the screen. The corner button moves it into the dialog at
+               the end of the optical article. A scene link sets it to one scene (the words in data-scene:
+               see parseScene in spectrum.ts). -->
+          <div class="spec-run">
+            <div class="spec-slot" id="spec-run-slot"></div>
+
+            <article id="radar" aria-labelledby="radar-title">
+              <h3 id="radar-title">Radar &mdash; a satellite's sense of touch</h3>
+              <!-- This article's own slot, for a narrower or shorter window: see the run above. -->
+              <div class="radar-cols">
+                <div class="spec-slot" id="radar-slot"></div>
+                <div class="radar-prose">
+                  <p>
+                    The <span class="nobreak">Sentinel-1</span> satellite's radar gives us two senses: texture and
+                    moisture. Flat ground and <span class="scene-link" data-scene="VV water 2025-04-08"
+                    >still water</span>
+                    feel smooth; a <span class="scene-link" data-scene="VV weed wet">leafy canopy</span> or <span
+                      class="scene-link"
+                      data-scene="VV weed dry"
+                    >leafless woody skeleton</span> both feel rough. Water content reflects radar strongly—damp soil and
+                    <span class="scene-link" data-scene="VV grass wet">fresh grass</span> fade from rough to smooth as
+                    they <span class="scene-link" data-scene="VV grass dry">dry out</span>, whereas live woody plants
+                    keep their moisture in their stems (even if they drop their leaves), and show as rough on the radar
+                    year-round.
+                  </p>
+                  <p>
+                    Much like a camera flash, <span class="nobreak">Sentinel-1</span> fires a brief pulse for a fraction
+                    of a second, then switches off to listen for the echo. The radar pulse has a wavelength of
+                    5.5&nbsp;cm, which is why it <span class="scene-link" data-scene="VV weed cloud"
+                    >passes through clouds</span> and bounces off twigs and leaves. This wavelength corresponds to a
+                    frequency of 5.4&nbsp;GHz—almost identical to home Wi-Fi.
+                  </p>
+                  <p>
+                    Geometry plays a part too: the satellite fires its radar side-on, for two reasons. Firstly, because
+                    nearer ground echoes sooner and farther ground echoes later, we can use the exact echo timing to
+                    construct the image. Secondly, smooth surfaces reflect radar away from the receiver, creating
+                    contrast with rough surfaces that scatter some of the signal back.
+                  </p>
+                  <p>
+                    <span class="nobreak">Sentinel-1</span> can tell the difference between surface roughness, like wet
+                    grass, and 3D-volume roughness, like twigs and branches in a canopy. Its outgoing radar pulse is
+                    vertically polarised, which means the radio waves vibrate up and down relative to the ground. The
+                    radar bounces off surface-rough textures only once, and returns to the satellite with the same
+                    vertical polarisation. We call this signal <span class="scene-link" data-scene="VV"><b
+                      >VV</b></span>: vertical transmit, vertical receive.
+                  </p>
+                  <p>
+                    On the other hand, radar bounces around several times inside volume-rough structures like a plant
+                    canopy. Each bounce shifts the polarisation at random, returning more horizontally polarised signal
+                    to the satellite. We call this second signal <span class="scene-link" data-scene="VH"><b
+                      >VH</b></span>: vertical transmit, horizontal receive. You can imagine polarised sunglasses
+                    operating in a similar way: they filter light so only vertically polarised light enters your
+                    eyes—but tilt your head 90 degrees and you'll be seeing horizontally polarised light instead.
+                  </p>
+                  <p>
+                    We found that rubber vine near Karumba had a strong VV and VH signal throughout the entire
+                    year—indicative of a living woody structure, regardless of leaf cover. This lets us separate it from
+                    water, grass and bare soil, but not from <span
+                      class="scene-link"
+                      data-scene="VV timber 2025-10-07"
+                    >native timber</span>—for that, we need the optical vision of <span class="nobreak"
+                    >Sentinel-2</span>.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article id="optical" aria-labelledby="optical-title">
+              <h3 id="optical-title">Seeing in colour &mdash; a reflection of plant chemistry</h3>
+              <!-- This article's own slot, for a narrower or shorter window: see the run above. -->
+              <div class="radar-cols">
+                <div class="spec-slot" id="optical-slot"></div>
+                <div class="radar-prose">
+                  <p>
+                    <span class="nobreak">Sentinel-2</span> satellites work more like a human eye, or a camera. Sunlight
+                    is made up of a broad spectrum of colours (equivalently: frequencies, or wavelengths). When sunlight
+                    shines on an object, the chemical compounds on its surface absorb some wavelengths and reflect
+                    others. We perceive colour when that reflected light enters our eyes: colour is just a reflection of
+                    chemistry.
+                  </p>
+                  <p>
+                    The chemistry in healthy leaves uses energy from sunlight to arrange carbon from the air into sugars
+                    for storage. Chlorophyll is the superstar chemical that makes this happen: it absorbs the energy
+                    from red and blue light, and puts that extra energy into bumping an electron off the chlorophyll
+                    molecule. These loose electrons are passed to neighbouring molecules, running a tiny electrical
+                    current that powers the leaf's sugar factory. Any absorbed light that isn't used for photosynthesis
+                    turns into heat, and about half the energy carried by sunlight is in the infrared region of the
+                    spectrum—which is why leaves avoid overheating by reflecting near-infrared (NIR) light.
+                  </p>
+                  <p>
+                    Human eyes perceive leaves rich in chlorophyll as green, but scientific instruments more accurately
+                    perceive a lack of red (they could also measure chlorophyll as a lack of blue, but this doesn't work
+                    for satellites because atmospheric haze scatters blue light). Satellite imagery measures plant
+                    health with the <span class="scene-link" data-scene="NDVI"
+                    >Normalised Difference Vegetation Index (NDVI)</span>, which contrasts the lack of red light
+                    (absorbed by the leaf for photosynthesis) with brightness in near-infrared (reflected to stay cool).
+                    NDVI has nothing to do with green light at all, but can be thought of as a &ldquo;greenness
+                    index&rdquo;—<span
+                      class="scene-link"
+                      data-scene="NDVI weed wet"
+                    >healthy plants</span> will score between 0.6 and 0.9, and dead or <span
+                      class="scene-link"
+                      data-scene="NDVI weed dry"
+                    >leafless plants</span> score closer to 0.
+                  </p>
+                  <p>
+                    Water is another chemical critical to plant health, and water readily absorbs a band of sunlight
+                    called short-wave infrared (SWIR). Standing water, moist soil and well-watered leaves all look dark
+                    in the SWIR band. As the dry season sets in, leaves start to lose moisture well before turning brown
+                    as chlorophyll breaks down. The exact timing between dry-off and brown-up helps identify species:
+                    <span
+                      class="scene-link"
+                      data-scene="SWIR timber 2025-10-07"
+                    >native trees</span> hold on to a little more moisture and greenness into the late dry than foreign
+                    woody weeds do.
+                  </p>
+                  <p>
+                    <span class="nobreak">Sentinel-2</span> imagery gives us a front-row seat to this plant chemistry.
+                    It captures visible light in <span class="scene-link" data-scene="TC"
+                    >red, green and blue bands (for true-colour images)</span>, <span
+                      class="scene-link"
+                      data-scene="RE"
+                    >three red-edge bands</span> (indicative of chlorophyll), <span class="scene-link" data-scene="NIR"
+                    >two NIR bands</span> for leaf reflectance, <span class="scene-link" data-scene="SWIR"
+                    >two SWIR bands</span> for water content, and three extra bands to correct for atmospheric
+                    conditions. What a <span class="nobreak">Sentinel-2</span>
+                    pixel lacks in spatial resolution, it makes up for with rich detail about plant biology.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article id="alphaearth" aria-labelledby="alphaearth-title">
+            <h3 id="alphaearth-title">AlphaEarth &mdash; landscape similarity in sixty-four simple numbers</h3>
+            <!-- The likeness demo sits beside the prose on a wide window, and between
+                 the two blocks of prose on a narrow one. -->
+            <div class="radar-cols aef-cols">
+              <div class="radar-prose">
+                <p>
+                  Sentinel radar and optical imagery give us a huge amount of information about what's happening inside
+                  every 10&times;10&nbsp;m square of the Earth's surface. But analysing each pixel in isolation loses a
+                  lot of context about its surroundings&mdash;valuable information which can boost our predictions of
+                  where weeds are.
+                </p>
+                <p>
+                  Google's AlphaEarth Foundations is an AI model that combines a wide range of observations and
+                  summarises them into 10&times;10&nbsp;m pixels, just like Sentinel. Instead of recording individual
+                  dates, AlphaEarth distils an entire year's worth of imagery from a range of satellites (including
+                  Sentinel), LiDAR scans, climate and rainfall records, as well as terrain elevation maps, land-cover
+                  maps and other local data. For our model, it saves us the effort of individually adding and tuning
+                  each of these sources&mdash;and it processes each pixel with its surrounding context of
+                  1.28&times;1.28&nbsp;km frames.
+                </p>
+                <p>
+                  The result, for each 10&times;10&nbsp;m pixel, is an annual summary called an embedding vector. In the
+                  same way that a colour can be described as a specific combination of three numbers (red, green and
+                  blue), an AlphaEarth embedding vector describes landscape detail as 64 numbers. We can't interpret the
+                  meaning of those 64 dimensions directly&mdash;partly because the job of an embedding is to compress as
+                  much detail as possible&mdash;but in the same way similar colours will have a similar 3-dimensional
+                  colour code, numerically similar embeddings will correspond to on-the-ground similarities. Complicated
+                  comparisons become a matter of simple arithmetic.
+                </p>
+              </div>
+              <figure class="aef-figure">
+                <div id="aef-demo"></div>
+                <figcaption>
+                  Similarity finds ground that behaved alike over the year. It does not name a species.
+                </figcaption>
+              </figure>
+              <div class="radar-prose">
+                <p>
+                  We use AlphaEarth to help identify broad habitat&mdash;floodplains, dams, mangroves&mdash;but it's not
+                  enough information on its own to reliably separate individual species. That's why we pair it with our
+                  own pass-by-pass <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span>
+                  series, to show our model both environmental context and exact seasonal timing.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <nav class="chapter-pager" aria-label="Chapters"><a class="btn btn-ghost" href="#how"><i class="ph ph-arrow-left" aria-hidden="true"></i>Back: How it works</a><a class="btn btn-ghost" href="#sensors" rel="next">Next: <span class="mono">02</span>&nbsp;Satellite coverage<i class="ph ph-arrow-right" aria-hidden="true"></i></a></nav>
+      </section>
+
+      <section id="sensors" class="band chapter" data-chapter aria-labelledby="sensors-title">
+        <p class="eyebrow"><span class="mono">02</span> · Satellite coverage</p>
+        <h2 id="sensors-title" tabindex="-1">All your paddocks, scanned twice a week</h2>
+        <!-- Sources:
+             Copernicus FAQ (copernicus.eu/en/faq): EUR 5.42 billion for Copernicus within the
+               2021-2027 Space Programme; data "free of charge", "full, free and open to anyone".
+               Same page: "The 2014-2021 budget amounted of c. EUR 4.7 billion."
+             ESA, 19 Feb 2013: "approximately EUR 3.4 billion invested in the programme by ESA
+               and the EU" before the 2014-2020 framework. The "more than EUR 13 billion" total is
+               our sum of the three figures (3.4 + 4.7 + 5.42 = 13.5).
+             SentiWiki S2 Mission: 786 km, 10:30 am at the descending node, 290 km swath,
+               10 days per satellite, 5 days for the pair; Sentinel-2A kept flying in 2025
+               on an extension campaign after Sentinel-2C replaced it on 21 Jan 2025.
+             SentiWiki S1 Mission: 693 km, 18:00 at the ascending node (so about 6 am coming
+               south), 250 km swath in its main land mode, 12 day repeat per satellite.
+             EU Commission, 30 Jun 2026: Sentinel-1A launched 3 Apr 2014, operational
+               mission ended 29 Jun 2026; Sentinel-1C and 1D continue.
+             Pass times and visit counts are our own, from public/mitchell_2025_swaths.json:
+               optical 10:32 to 11:01 am AEST (345 passes), radar 5:52 to 6:08 am (79 passes);
+               per 10 km block, optical on 88 days (median) to 159 (max), radar 30 (median). -->
+        <figure class="coverage-globe">
+          <div class="coverage-globe-stage" id="coverage-globe"></div>
+        </figure>
+
+        <div class="coverage">
+          <div class="coverage-beat">
+            <p>
+              The European Union's Copernicus programme typically flies a pair each of
+              <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> satellites. Each pair
+              manages to image almost every square inch of Earth's landmass. All of Australia&mdash;from your backyard,
+              to the most remote, long-forgotten cattle water, to the far reaches of whoop whoop&mdash;is seen by a
+              Sentinel satellite every few days on a strict schedule as it continually flies from pole to pole.
+            </p>
+            <p>
+              <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> fly slightly different
+              orbits, due to how their respective sensors work. <span class="nobreak">Sentinel-1</span>'s radar is like
+              a giant spotlight that illuminates the ground it images, and it flies closer to the ground for a stronger
+              return signal. The radar alone draws about 4.4&nbsp;kW of electrical power while scanning (that's two
+              standard Australian household kettles' worth) in addition to other onboard systems. It orbits 700&nbsp;km
+              above the twilight zone between day and night, where its solar panels can constantly point at the sun,
+              crossing the equator around dawn as it descends from the North Pole to the South, and again at dusk as it
+              ascends on the other side of the planet.
+              <a
+                class="ref"
+                href="https://sentiwiki.copernicus.eu/web/s1-mission"
+                target="_blank"
+                rel="noopener"
+                aria-label="Reference: Copernicus SentiWiki, Sentinel-1 mission (opens in a new tab)"
+                title="Copernicus SentiWiki, Sentinel-1 mission"
+              ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+            </p>
+            <p>
+              <span class="nobreak">Sentinel-2</span>'s optical sensor only images ground covered in sunlight, and flies
+              slightly higher to avoid the distortion of a wide-angle lens. Each lap around the Earth, from the North
+              Pole to the South Pole, is calibrated to pass the equator at 10:30&nbsp;am local time: nice and bright in
+              the mid-morning sunshine, but early enough to avoid afternoon cloud buildup. The camera turns off as it
+              flies through the night on the return path from South to North, this time passing the equator at
+              10:30&nbsp;pm.
+              <a
+                class="ref"
+                href="https://sentiwiki.copernicus.eu/web/s2-mission"
+                target="_blank"
+                rel="noopener"
+                aria-label="Reference: Copernicus SentiWiki, Sentinel-2 mission (opens in a new tab)"
+                title="Copernicus SentiWiki, Sentinel-2 mission"
+              ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+            </p>
+            <p>
+              The satellites fly a &ldquo;lawnmower&rdquo; pattern, imaging strips 250&nbsp;km and 290&nbsp;km wide, for
+              <span class="nobreak">Sentinel-1</span> and <span class="nobreak">Sentinel-2</span> respectively. This
+              means they need 175 and 143 orbits for complete coverage at the equator (~40,000&nbsp;km circumference,
+              plus a tiny bit of orbital overlap). Flying at over 7&nbsp;km per second, one orbit takes about
+              100&nbsp;minutes; 12 or 10 days to fly the complete cycle before returning to the exact same place. The
+              second satellite effectively halves the revisit time to 6 or 5 days or better, as locations away from the
+              equator will see more overlap as strips converge over the poles.
+            </p>
+            <p>
+              We have historical Sentinel imagery dating back to 2017, when the mission finished ramping up to its
+              current level of delivery. It's a goldmine of remote sensing data, funded to more than €13&nbsp;billion
+              <a
+                class="ref"
+                href="https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Securing_operational_EU_funding_for_GMES_Copernicus"
+                target="_blank"
+                rel="noopener"
+                aria-label="Reference: European Space Agency, Securing operational EU funding for GMES Copernicus (opens in a new tab)"
+                title="European Space Agency, Securing operational EU funding for GMES Copernicus"
+              ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              and published for free,
+              <a
+                class="ref"
+                href="https://www.copernicus.eu/en/faq"
+                target="_blank"
+                rel="noopener"
+                aria-label="Reference: Copernicus, frequently asked questions (opens in a new tab)"
+                title="Copernicus, frequently asked questions"
+              ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              courtesy of the European taxpayer. So make sure to shout a beer to the next backpacker you meet, and thank
+              them for funding a science programme of such enormous public benefit.
+            </p>
+          </div>
+          <div class="coverage-table">
+            <!-- Lap times are derived from the exact repeat: S2 10 days / 143 orbits = 100.7 min,
+                 S1 12 days / 175 orbits = 98.7 min. Pixel: S2 by band (see chapter 01's table);
+                 S1 is the 10 m radiometrically terrain-corrected product we read. The Mitchell rows
+                 are our own 2025 records (sources above). -->
+            <div class="bands-wrap" tabindex="0" role="region" aria-label="Sentinel-1 and Sentinel-2 side by side">
+              <table class="bands sensors-compare">
+                <thead>
+                  <tr>
+                    <td></td>
+                    <th scope="col">
+                      <span class="coverage-key coverage-key-s1" aria-hidden="true"></span> <span class="nobreak"
+                      >Sentinel-1</span>, radar <a
+                        class="ref"
+                        href="https://sentiwiki.copernicus.eu/web/s1-mission"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Reference: Copernicus SentiWiki, Sentinel-1 mission (opens in a new tab)"
+                        title="Copernicus SentiWiki, Sentinel-1 mission"
+                      ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                    </th>
+                    <th scope="col">
+                      <span class="coverage-key coverage-key-s2" aria-hidden="true"></span> <span class="nobreak"
+                      >Sentinel-2</span>, optical <a
+                        class="ref"
+                        href="https://sentiwiki.copernicus.eu/web/s2-mission"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Reference: Copernicus SentiWiki, Sentinel-2 mission (opens in a new tab)"
+                        title="Copernicus SentiWiki, Sentinel-2 mission"
+                      ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Altitude</th>
+                    <td>693&nbsp;km</td>
+                    <td>786&nbsp;km</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mitchell flyover window (2025)</th>
+                    <td>5:52 to 6:08&nbsp;am</td>
+                    <td>10:32 to 11:01&nbsp;am</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Strip width</th>
+                    <td>250&nbsp;km</td>
+                    <td>290&nbsp;km</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">One lap of the Earth</th>
+                    <td>About 99&nbsp;min</td>
+                    <td>About 101&nbsp;min</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Full cycle</th>
+                    <td>175 orbits in 12 days</td>
+                    <td>143 orbits in 10 days</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Revisit, two satellites</th>
+                    <td>6 days</td>
+                    <td>5 days</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pixel</th>
+                    <td>10&nbsp;m</td>
+                    <td>10, 20 or 60&nbsp;m, by band</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Days seen, typical 10&nbsp;km block of the Mitchell (2025)</th>
+                    <td>About 30</td>
+                    <td>88 (up to 159 in overlap)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="coverage-note">
+              Where neighbouring strips overlap, a block is seen up to twice as often&mdash;and in 2025 a bonus third
+              <span class="nobreak">Sentinel-2</span> satellite (<span class="nobreak">2A</span> on an extended mission)
+              pushed some Mitchell blocks to 159 days. Every 2025 radar pass came from
+              <span class="nobreak">Sentinel-1</span>A alone.
+            </p>
+          </div>
+        </div>
+        <nav class="chapter-pager" aria-label="Chapters"><a class="btn btn-ghost" href="#reading" rel="prev"><i class="ph ph-arrow-left" aria-hidden="true"></i>Back: <span class="mono">01</span>&nbsp;Plant biology from space</a><a class="btn btn-ghost" href="#processing" rel="next">Next: <span class="mono">03</span>&nbsp;Our software model<i class="ph ph-arrow-right" aria-hidden="true"></i></a></nav>
+      </section>
+
+      <section id="processing" class="band chapter" data-chapter aria-labelledby="processing-title">
+        <p class="eyebrow"><span class="mono">03</span> · Our software model</p>
+        <h2 id="processing-title" tabindex="-1">Turning a year of passes into a weed map</h2>
+        <!-- Sources:
+             Our own data, 2025, one 960 m patch on the Flinders River plain (AEF place
+               qld-flinders, tile 54KVF): scripts/export_marketing_patch.py writes
+               src/public/patch/flinders-2025*. 112 Sentinel-2 dates and 30 Sentinel-1 dates hold
+               a reading somewhere on the patch; the typical pixel kept 93 of the 112. The marked
+               pixels are our confirmed parkinsonia (6) and weed-free (6) picks for the place. The
+               scores are tam-v14.1, parkinsonia head, 2025. The patch was chosen as the one
+               960 m window over every scored AEF place where all weed picks score 50 or more and
+               all weed-free picks under 50. Every number the Satellite view prints is computed
+               from those files in spectrum.ts.
+             Copernicus SentiWiki, Sentinel-2 mission: "four bands at 10 m".
+             NASA Earthdata, Sentinel-1 C-SAR: "SAR has the advantage of operating at wavelengths
+               not impeded by cloud cover or a lack of illumination".
+             Garnot et al., CVPR 2020: temporal self-attention for satellite image time series.
+             Caveat to keep: confirmed pixels like these are what the model learns from, so the
+               clean score map is an example and not an accuracy claim. -->
+        <div class="proc">
+          <article class="proc-beat" id="model">
+            <p>
+              Over the course of a year, the Sentinel satellites capture more than a hundred snapshots of every
+              10&nbsp;m square of northern Australia&mdash;billions of pixels, each with its own week-by-week diary of
+              colour, plant chemistry and radar texture.
+            </p>
+            <p>
+              For every pixel, we stack its <span class="nobreak">Sentinel-2</span> and
+              <span class="nobreak">Sentinel-1</span> passes in date order, discarding any optical pass obscured by
+              cloud or shadow while radar sees straight through,
+              <a
+                class="ref"
+                href="https://www.earthdata.nasa.gov/sensors/sentinel-1-c-sar"
+                target="_blank"
+                rel="noopener"
+                aria-label="Reference: NASA Earthdata, Sentinel-1 C-SAR (opens in a new tab)"
+                title="NASA Earthdata, Sentinel-1 C-SAR"
+              ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              so every radar pass counts. The diagram below shows that full-year stack for a single pixel&mdash;its
+              clear <span class="nobreak">Sentinel-2</span> passes, its all-weather
+              <span class="nobreak">Sentinel-1</span> passes, and its annual AlphaEarth summary&mdash;with
+              <span class="scene-link" data-scene="MODEL weed">the score the model gives it</span> on top.
+            </p>
+            <!-- The Satellite view's shell comes here from chapter 01 while this chapter is open
+                 (marketing.ts), on its Model view. -->
+            <div class="spec-slot" id="model-slot"></div>
+            <p>
+              As the country dries out, the
+              <span class="scene-link" data-scene="VV grass dry">radar echo fades</span> across most of the plain, while
+              <span class="scene-link" data-scene="VV weed dry">parkinsonia stays noticeably brighter</span> than
+              weed-free ground&mdash;its
+              <a href="#radar-title">woody stems and branches keep scattering radar back</a>
+              long after the grass has cured. No single pass is enough to separate them reliably; we need to watch the
+              whole year unfold.
+            </p>
+            <p>
+              We feed each pixel's full-year stack&mdash;alongside its AlphaEarth embedding&mdash;into a Temporal
+              Attention Model. &ldquo;Temporal&rdquo; because it reads the observations in date order;
+              &ldquo;Attention&rdquo; because it learns for itself which moments of the year matter most,
+              <a
+                class="ref"
+                href="https://openaccess.thecvf.com/content_CVPR_2020/html/Garnot_Satellite_Image_Time_Series_Classification_With_Pixel-Set_Encoders_and_Temporal_CVPR_2020_paper.html"
+                target="_blank"
+                rel="noopener"
+                aria-label="Reference: Garnot et al. 2020, Satellite image time series classification with pixel-set encoders and temporal self-attention (opens in a new tab)"
+                title="Garnot et al. 2020, Satellite image time series classification with pixel-set encoders and temporal self-attention"
+              ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              and how seasonal shifts like drying and green-up relate to one another. We train the model on confirmed
+              ground-truth pixels&mdash;known infestations and verified weed-free country&mdash;and for every 10&nbsp;m
+              pixel it outputs a probability score from 0 to 100 for each of our three target weeds. Painted back onto
+              the ground they came from, those scores are the map.
+            </p>
+          </article>
+        </div>
+        <nav class="chapter-pager" aria-label="Chapters"><a class="btn btn-ghost" href="#sensors" rel="prev"><i class="ph ph-arrow-left" aria-hidden="true"></i>Back: <span class="mono">02</span>&nbsp;Satellite coverage</a><a class="btn btn-ghost" href="#catchment" rel="next">Next: <span class="mono">04</span>&nbsp;Catchment maps<i class="ph ph-arrow-right" aria-hidden="true"></i></a></nav>
+      </section>
+
+      <section id="catchment" class="band chapter" data-chapter aria-labelledby="catchment-title">
+        <p class="eyebrow"><span class="mono">04</span> · Catchment maps</p>
+        <h2 id="catchment-title" tabindex="-1">Know where to look before the helicopter leaves the ground</h2>
+        <!-- Sources:
+             Our own data: tam-v14.1 scores for 2025 over the AWRC Flinders River basin (9015,
+               109,716 km2 in data/locations/flinders-catchment.yaml). The hero images are those
+               scores reduced to one mean per image pixel (about 1,200 10 m pixels); the colour
+               scale is the same for all three species and is stretched, so the legend says
+               lower and higher and prints no numbers.
+             Rivers on the map: Natural Earth 1:10m, public domain. Towns: 2021 census localities.
+             Helicopter comparison (a scaling, not a quote): 109,716 km2 on lines 500 m apart is
+               219,432 km; at 100 km/h and x1.6 for turns and ferry that is about 3,500 flight
+               hours; 6 h a day gives 585 flying days; 57 L/h gives 200,000 L; R44 hire at $1,105/h
+               (Wilson, Gentle & Marshall 2024, Wildlife Research 51(4), June 2022 rate with fuel
+               and pilot) gives $3.9 million. Spacing from Rossiter-Rachor et al. 2023 (gamba
+               grass, 500 m); cross-check van Klinken et al. 2007 (mesquite, 32 km2 per helicopter
+               hour, about 3,440 h). Plausible range 2,000 to 6,000 h and $2 to $9 million. Most
+               of these were read from search snippets and still need checking in the papers. -->
+        <figure class="catch-hero" id="catch-hero">
+          <div class="catch-panel">
+            <p class="catch-key">
+              <b>Preliminary weed probability, Flinders River, 2025</b><i></i><span>lower</span><span>higher</span>
+            </p>
+            <fieldset class="catch-pick">
+              <legend>Weed</legend>
+              <div>
+                <label><input type="radio" name="catch-species" value="parkinsonia" checked />Parkinsonia</label>
+                <label><input type="radio" name="catch-species" value="prickly_acacia" />Prickly acacia</label>
+                <label><input type="radio" name="catch-species" value="rubber_vine" />Rubber vine</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="catch-map">
+            <div
+              class="catch-art"
+              role="img"
+              aria-label="Map of the Flinders River catchment. Weed scores for 2025 are painted over it, and the higher scores follow the rivers and creeks."
+            >
+              <!-- Generated by the scratchpad hero/render.py: sea, neighbouring rivers, catchment. -->
+              <svg class="catch-ctx" viewBox="0 0 2400 1600" aria-hidden="true" focusable="false">
+                <path
+                  class="sea"
+                  d="M366 0L373 27L387 53L397 65L407 72L420 76L446 78L457 81L468 89L479 95L499 111L519 130L562 140L569 141L577 148L606 157L614 172L628 184L664 187L701 182L751 171L757 169L762 163L782 161L792 156L800 149L812 145L824 137L837 125L851 123L854 121L857 111L861 108L881 103L885 100L888 93L896 70L899 43L903 31L911 20L917 0L366 0Z"
+                />
+                <path
+                  class="river"
+                  d="M1997 1289L2000 1296L2009 1321L2012 1337L2014 1347L2014 1361L2015 1379L2011 1397L2003 1412L1998 1435L1998 1440L2002 1449L2002 1455L2001 1470L2004 1479L2004 1489L2005 1494L2009 1505L2012 1520L2014 1526L2016 1532L2017 1543L2021 1552L2022 1557L2022 1562L2020 1566L2009 1572L2005 1576L2003 1584L2003 1594L2004 1599L2010 1610L2018 1631L2024 1660M1691 38L1661 25L1655 17L1635 12L1632 7L1628 -3L1626 -7L1615 -15L1609 -26L1603 -28L1597 -27L1592 -29L1589 -35L1588 -43M912 1505L913 1513L907 1528L906 1540L896 1565L889 1576L886 1589L882 1595L867 1614L857 1633L845 1646M1343 1648L1345 1642L1347 1620L1348 1610L1350 1605L1356 1597L1358 1590L1357 1569L1358 1557L1357 1548L1354 1538L1349 1530L1334 1510L1317 1485L1284 1442L1272 1430L1258 1423L1237 1415L1229 1413L1213 1412L1198 1413L1176 1416L1161 1420L1151 1425L1130 1438L1112 1446L1101 1453L1076 1465L1048 1490L1040 1499L1035 1508L1035 1515L1044 1530L1048 1534M1677 756L1666 769L1656 774L1650 775L1643 771L1624 769L1597 770L1593 772L1590 775L1583 788L1578 791L1572 792L1564 792L1552 790L1533 783L1516 784L1510 782L1505 778L1494 762L1479 751L1475 745L1471 733L1463 720L1462 715L1458 711L1439 709L1428 706L1412 705M1412 705L1392 703L1365 695L1348 694L1336 690L1327 686L1314 685L1282 680L1277 679L1261 673L1249 672L1234 669L1223 671L1213 668L1203 662L1197 661L1181 664L1176 664L1141 646L1136 644L1125 643L1120 640L1117 636L1114 626L1109 618L1094 607L1086 594L1076 586L1072 580L1066 568L1057 556L1055 546L1051 542L1032 529L1029 523L1030 512L1029 499L1029 488L1019 446L1020 440L1024 421L1023 415L1015 399L1003 384L999 373L995 359L990 350L986 345L977 336L975 329L973 302L970 287L970 281L968 276L962 271L960 266L960 259L962 251L965 244L972 235L973 231L973 226L964 189L964 183M416 243L413 250L411 253M413 422L415 433L416 439L415 454L413 461M964 183L965 180L963 176L959 172L948 166L938 160L933 159L927 161L918 160L915 158L915 155L924 152L925 149L923 146L920 145L909 144L905 145L902 143L901 138L902 134L905 133L906 131L902 127L897 128L892 130L885 129L880 130L877 133L873 133L870 129L871 125L879 119L881 114L881 103M2267 74L2264 78L2252 86L2248 86L2243 85L2238 82L2235 78L2234 73L2236 67L2242 50L2243 43L2242 33L2243 20L2242 15L2238 13L2231 14L2224 17L2218 18L2187 11L2184 12L2185 15L2183 18L2178 21L2172 23L2151 20L2146 20L2131 25L2125 30L2121 31L2114 24L2104 18L2101 19L2098 28L2095 31L2082 18L2074 13M2074 13L2071 10L2068 2L2064 -3L2060 -6L2057 -5L2052 -1L2046 -0L2039 -6L2033 -11L2020 -10L2014 -11L1991 -24L1969 -32L1963 -37M1951 -37L1944 -34L1937 -34L1931 -37L1925 -37L1919 -34L1913 -34L1903 -35L1896 -34L1887 -30L1874 -30L1869 -32L1861 -39M1318 118L1330 118L1348 123L1353 127L1357 132L1366 149L1372 156L1377 161L1382 164L1389 167L1397 168L1418 166L1435 166L1444 164L1470 166L1477 165L1491 160L1512 156L1529 149L1539 149L1560 149L1572 153L1577 154L1602 149L1610 151L1622 157L1637 157L1653 161L1659 164L1687 182L1706 191L1709 195L1709 201L1710 206L1712 209L1716 213L1727 220L1732 226L1737 228L1744 227L1749 232L1752 234L1768 236L1777 239L1781 239L1785 242L1792 255L1809 269L1813 274L1812 277L1805 285L1806 290L1816 308L1821 314L1830 323L1835 333L1856 363L1858 367L1857 385L1862 404L1863 427L1865 431L1868 434L1869 438L1868 442L1873 453L1875 462L1877 465L1880 464L1886 466L1915 489L1918 493L1926 507L1934 525L1936 539L1939 542L1943 542L1947 544L1950 547L1958 560L1962 576M1962 576L1962 583L1962 595L1961 599L1956 610L1957 619L1956 626L1950 639L1947 654L1945 680L1946 700L1944 705L1938 713L1935 719L1933 730L1923 747L1921 753L1918 757L1908 765L1904 770M593 397L594 413L592 419L589 426L590 430L590 436L585 447L584 458L582 463L576 471L560 497L564 506L564 513L562 518L567 537L576 552L576 556L574 558L574 561L577 567L581 573L587 580L590 584L594 586L597 586L598 588L597 593L599 597L602 601L606 605L610 605L612 607L614 621L610 627L612 638L618 648L623 663L631 675L634 680L634 695L636 699L644 712L643 716L643 725L647 743L647 747L648 749L653 758L653 769L654 780L653 782L653 786L656 796L656 802L658 807L666 814L668 818L667 826L673 852L679 858L680 863L681 878L680 883L678 888L672 894L656 908L654 912L654 916L653 919L649 921L646 921L639 927L627 929L621 932L614 933L607 931L589 921L585 921L571 934L567 933L563 931L561 932L555 940L552 945L551 950L554 957L555 962M555 962L556 989L552 1002L556 1013L556 1023L561 1027L564 1032L565 1038L565 1045L564 1052L556 1070L552 1088L545 1096L542 1098L530 1098L523 1095L510 1096L505 1097L500 1100L494 1107L487 1120L483 1134L483 1141L487 1172L496 1193L507 1211M593 397L592 382L594 368L594 356L595 350L598 342L595 328L593 324L587 317L582 308L575 298L574 278L571 272L563 263L564 259L557 254L555 250L560 238L559 234L555 231L554 227L557 223L557 220L555 218L557 215L561 211L563 205L562 192L563 172L565 166L568 161L569 155L567 151L569 141M1318 118L1320 123L1335 141L1350 154L1354 161L1357 168L1365 180L1369 191L1379 208L1383 215L1387 221L1407 244L1414 255L1425 271L1436 284L1457 296L1472 309L1484 317L1488 321L1498 339L1504 346L1509 350L1514 353L1530 357L1539 363L1544 363L1556 362L1563 363L1581 370L1587 370L1598 369L1603 370L1611 378L1621 385L1625 390L1628 396L1631 406L1631 409L1626 429L1620 439L1619 450L1621 458L1631 475L1633 481L1631 492L1628 497L1621 505L1619 509L1618 514L1621 524L1620 531L1617 536L1609 542L1607 546L1607 552L1610 557L1613 559L1613 563L1616 565L1623 571L1627 571L1629 569L1631 571L1637 582L1640 583L1644 586L1648 604L1650 609L1660 616L1664 623L1669 627L1666 632L1666 633L1669 635L1672 638L1673 641M1673 641L1677 650L1676 653L1668 656L1668 658L1675 663L1680 672L1684 675L1689 676L1705 685L1717 694L1720 694L1723 690L1727 687L1738 684L1741 686L1746 695L1752 702L1754 705L1756 723L1759 726L1766 727L1772 725L1785 708L1790 699L1794 698L1797 691L1808 683L1815 679L1817 679L1821 682L1823 688L1822 693L1818 704L1821 709L1823 723L1828 737L1830 749L1835 763L1835 767L1833 771M411 243L416 243M1093 -46L1107 -28L1116 -23L1126 -12L1147 -1L1153 5L1165 13L1186 25L1190 30L1199 51L1203 56L1208 60L1217 66L1232 69L1237 70L1244 78L1255 84L1261 91L1266 94L1272 96L1287 98L1307 105L1315 112L1318 118M2267 1079L2255 1074L2239 1071L2227 1066L2197 1057L2190 1054L2184 1051L2179 1049L2166 1041L2154 1038L2141 1034L2125 1027M2228 192L2227 195L2228 203L2226 206L2220 206L2215 203L2212 204L2208 209L2206 214L2207 223L2206 229L2208 235L2215 243L2218 247L2215 259L2211 267L2212 269L2216 271L2219 276L2222 286L2226 295M2226 295L2231 305L2235 310L2240 315L2242 319L2242 333L2244 340L2247 343L2248 346L2246 353L2240 366L2241 369L2245 368L2246 365L2248 365L2254 366L2264 365L2275 366L2283 359L2285 358M416 243L420 240L432 223L441 206L447 201L454 197L457 193L457 180L459 174L462 171L472 167L475 163L475 154L479 145L482 141L492 139L502 135L506 130L508 120"
+                />
+                <path
+                  class="basin"
+                  d="M860 112L862 118L861 128L860 134L861 139L866 148L868 150L876 150L886 153L887 154L886 157L882 168L882 173L883 174L888 176L889 184L898 193L912 215L917 219L918 220L918 225L920 227L925 232L927 239L928 247L925 252L916 264L905 275L905 277L903 290L902 305L908 318L912 329L916 344L917 351L918 361L915 381L915 390L919 401L925 408L933 415L940 425L954 440L960 449L971 461L974 466L977 485L982 501L985 515L983 526L982 528L977 532L974 538L972 548L974 574L978 593L978 610L980 619L988 641L988 647L989 649L991 656L997 666L998 670L1000 683L1001 698L1001 713L1004 732L1008 746L1011 751L1016 759L1017 762L1023 768L1027 769L1029 772L1033 787L1037 792L1044 799L1048 805L1048 807L1054 816L1057 822L1059 824L1063 825L1069 830L1076 832L1087 839L1100 850L1116 854L1165 860L1169 862L1172 866L1175 869L1199 876L1214 878L1222 879L1225 880L1231 881L1241 881L1249 882L1252 883L1264 893L1274 899L1280 901L1284 901L1292 899L1303 893L1307 882L1309 870L1310 868L1313 866L1316 865L1330 862L1348 861L1355 850L1365 841L1372 841L1381 843L1401 839L1445 835L1457 830L1468 823L1472 820L1482 809L1493 805L1500 802L1510 799L1512 796L1515 790L1517 787L1520 786L1533 785L1536 787L1543 794L1549 796L1557 801L1574 806L1580 806L1587 804L1600 791L1603 791L1609 789L1616 789L1619 785L1620 786L1621 786L1624 783L1629 781L1631 782L1632 783L1631 786L1632 787L1634 788L1638 791L1643 793L1647 790L1649 785L1649 782L1652 778L1655 777L1658 778L1661 777L1665 777L1669 771L1672 768L1675 769L1677 767L1678 764L1678 759L1677 756L1675 752L1675 751L1676 751L1677 751L1682 745L1686 744L1688 744L1691 745L1694 748L1699 751L1705 758L1707 759L1711 759L1713 763L1714 772L1716 773L1718 778L1726 783L1733 789L1746 786L1772 793L1779 796L1790 800L1795 800L1803 799L1809 800L1812 799L1817 796L1819 796L1821 797L1823 800L1827 801L1830 799L1832 793L1835 792L1835 789L1837 788L1844 788L1848 786L1854 784L1861 784L1865 786L1871 782L1874 781L1880 782L1882 785L1885 791L1887 791L1890 792L1900 796L1902 798L1902 803L1906 809L1914 821L1916 828L1911 843L1907 847L1908 849L1914 855L1917 861L1921 875L1924 887L1929 892L1930 895L1935 898L1939 899L1946 898L1949 900L1952 899L1953 902L1956 906L1957 910L1958 912L1963 912L1965 911L1971 911L1972 908L1975 907L1976 906L1979 902L1981 900L1991 905L1999 907L2005 907L2010 908L2012 907L2012 903L2016 900L2019 897L2021 897L2022 894L2024 893L2027 893L2029 894L2030 894L2038 891L2041 891L2041 893L2041 895L2042 898L2047 899L2047 899L2049 896L2050 896L2057 898L2062 897L2062 898L2061 899L2061 901L2064 905L2063 908L2065 911L2063 914L2066 915L2066 917L2066 921L2067 924L2069 926L2069 927L2066 931L2059 931L2057 932L2056 935L2057 937L2063 942L2065 944L2066 947L2067 953L2069 957L2070 961L2067 967L2068 970L2070 972L2078 973L2085 977L2087 979L2088 985L2092 988L2093 990L2096 993L2101 994L2103 995L2107 1002L2109 1004L2112 1006L2112 1008L2111 1008L2104 1009L2103 1010L2103 1016L2103 1019L2105 1021L2105 1022L2102 1023L2102 1024L2107 1027L2110 1030L2117 1031L2118 1033L2118 1035L2116 1037L2113 1041L2109 1045L2107 1047L2107 1050L2103 1052L2097 1063L2095 1064L2090 1062L2089 1063L2087 1065L2082 1076L2073 1090L2059 1108L2054 1113L2050 1118L2047 1119L2040 1120L2027 1126L2026 1127L2026 1131L2029 1137L2029 1139L2023 1145L2020 1147L2012 1150L2002 1147L1996 1144L1992 1144L1991 1145L1988 1150L1985 1154L1979 1169L1972 1178L1972 1184L1975 1189L1976 1194L1976 1197L1974 1205L1974 1211L1972 1212L1969 1213L1969 1215L1967 1217L1964 1217L1961 1216L1961 1216L1960 1220L1961 1236L1959 1244L1958 1245L1957 1246L1948 1246L1941 1250L1936 1252L1933 1254L1931 1260L1933 1272L1930 1275L1923 1279L1913 1286L1902 1286L1896 1290L1893 1290L1885 1290L1881 1291L1879 1290L1863 1293L1857 1293L1856 1294L1853 1299L1848 1303L1841 1312L1831 1320L1827 1321L1818 1321L1813 1323L1801 1329L1797 1328L1794 1325L1791 1323L1786 1324L1783 1325L1778 1329L1774 1334L1771 1337L1759 1340L1750 1344L1738 1348L1731 1348L1725 1348L1719 1347L1714 1344L1710 1341L1704 1339L1698 1333L1692 1330L1689 1328L1685 1327L1683 1325L1675 1324L1672 1324L1672 1326L1667 1323L1644 1320L1640 1321L1636 1320L1633 1321L1629 1321L1628 1322L1628 1326L1626 1330L1617 1336L1613 1337L1607 1336L1599 1339L1590 1340L1587 1340L1582 1342L1576 1341L1565 1348L1562 1351L1559 1354L1554 1358L1549 1360L1543 1360L1538 1362L1536 1363L1534 1368L1529 1377L1522 1384L1515 1391L1508 1394L1505 1397L1503 1398L1500 1398L1496 1399L1489 1402L1483 1407L1476 1411L1472 1416L1468 1419L1465 1423L1463 1426L1453 1428L1443 1426L1434 1426L1425 1431L1424 1432L1422 1432L1420 1431L1417 1431L1415 1434L1411 1435L1407 1439L1402 1440L1399 1442L1397 1446L1395 1453L1393 1455L1389 1456L1375 1457L1373 1456L1369 1452L1366 1450L1360 1450L1353 1451L1348 1449L1341 1444L1328 1433L1324 1428L1320 1427L1306 1416L1302 1414L1301 1409L1299 1407L1290 1400L1283 1398L1274 1391L1269 1386L1264 1383L1261 1383L1257 1386L1254 1388L1250 1387L1248 1388L1240 1393L1238 1393L1232 1393L1225 1389L1219 1389L1215 1387L1209 1382L1203 1380L1198 1381L1194 1385L1193 1385L1191 1387L1189 1388L1180 1387L1173 1385L1165 1385L1161 1385L1157 1388L1155 1393L1148 1398L1144 1397L1142 1395L1140 1396L1130 1393L1126 1392L1119 1393L1116 1395L1111 1401L1112 1403L1114 1408L1113 1412L1110 1411L1106 1411L1104 1415L1100 1417L1098 1420L1094 1420L1092 1421L1086 1420L1085 1421L1086 1423L1085 1424L1083 1424L1081 1423L1070 1426L1069 1424L1067 1424L1062 1417L1061 1416L1058 1419L1055 1419L1052 1421L1048 1420L1043 1425L1042 1425L1040 1424L1039 1425L1038 1425L1034 1424L1032 1425L1028 1424L1024 1425L1021 1424L1021 1424L1019 1426L1015 1429L1013 1437L1016 1440L1018 1438L1019 1439L1019 1439L1017 1441L1017 1444L1015 1447L1014 1451L1017 1452L1017 1453L1017 1456L1012 1463L1009 1464L1008 1466L1005 1467L1005 1468L1008 1469L1009 1470L1008 1473L1006 1477L1007 1479L1009 1481L1009 1483L1008 1484L1005 1484L1004 1487L1002 1486L996 1484L995 1486L991 1488L988 1487L987 1484L985 1482L977 1479L974 1476L971 1475L971 1470L970 1468L969 1464L967 1462L966 1460L965 1459L961 1460L958 1463L956 1464L955 1466L957 1469L956 1471L951 1471L948 1468L947 1468L942 1469L941 1471L942 1473L942 1474L940 1476L936 1476L932 1473L927 1475L922 1474L921 1474L920 1470L919 1470L916 1471L912 1473L903 1471L900 1465L898 1463L897 1458L895 1454L894 1449L890 1446L890 1439L888 1435L874 1425L873 1420L871 1419L871 1417L869 1416L867 1410L864 1407L859 1404L855 1403L853 1403L846 1408L842 1407L834 1407L830 1410L825 1411L822 1415L819 1415L818 1411L817 1411L816 1411L815 1413L815 1413L812 1410L806 1409L804 1407L801 1407L800 1404L797 1403L791 1405L788 1405L787 1406L784 1405L783 1407L780 1405L780 1404L782 1396L780 1394L782 1391L781 1387L777 1385L773 1382L771 1382L769 1380L763 1380L760 1378L756 1378L755 1375L753 1373L755 1369L754 1369L750 1370L745 1370L744 1372L742 1373L741 1372L740 1370L738 1369L738 1369L738 1371L739 1375L737 1376L734 1376L727 1377L725 1372L723 1372L721 1374L718 1372L716 1369L713 1365L712 1363L707 1360L703 1359L695 1362L695 1362L690 1358L682 1359L678 1358L675 1356L674 1353L668 1348L666 1344L663 1342L662 1337L660 1338L656 1337L655 1334L649 1332L647 1330L643 1323L641 1308L640 1307L638 1310L636 1310L636 1303L636 1303L629 1302L627 1299L625 1298L623 1295L617 1292L616 1289L619 1282L604 1279L603 1280L602 1284L591 1282L586 1282L582 1283L579 1283L579 1282L578 1279L576 1279L577 1274L577 1273L576 1272L577 1267L577 1262L572 1257L570 1257L571 1254L570 1251L571 1249L574 1249L575 1247L576 1246L576 1245L578 1245L578 1243L577 1240L578 1238L577 1237L579 1234L579 1229L584 1225L584 1222L585 1221L587 1221L590 1214L591 1212L592 1211L593 1209L595 1209L596 1206L597 1205L595 1196L597 1194L597 1192L592 1189L591 1186L590 1185L590 1184L589 1182L589 1181L591 1180L591 1179L591 1176L592 1175L590 1172L595 1169L598 1169L600 1165L605 1164L605 1162L607 1162L609 1164L611 1163L614 1162L613 1159L614 1157L615 1157L618 1157L618 1156L618 1155L614 1151L613 1148L610 1145L611 1141L614 1138L613 1136L610 1134L604 1127L602 1126L600 1123L601 1121L604 1116L603 1112L606 1109L606 1105L605 1104L607 1099L606 1096L605 1095L600 1091L599 1080L596 1077L594 1077L594 1070L593 1068L597 1061L598 1055L599 1055L602 1053L601 1049L606 1046L607 1042L610 1043L615 1041L616 1034L617 1033L618 1031L628 1029L629 1030L630 1029L629 1026L632 1025L635 1028L639 1026L646 1027L649 1025L653 1020L656 1021L658 1021L660 1020L661 1019L660 1012L661 1011L662 1008L673 1003L674 1002L674 996L672 992L672 989L674 982L674 981L682 983L684 982L686 976L686 966L691 962L691 960L693 961L694 960L695 958L697 948L701 944L702 941L700 932L697 925L696 915L697 910L696 908L698 905L695 898L694 891L696 888L693 880L694 876L697 872L699 865L699 856L701 847L700 845L699 845L697 845L697 844L698 842L698 840L699 837L699 830L702 828L702 824L699 815L700 806L699 802L701 800L699 797L699 795L696 793L697 791L700 789L699 786L697 783L697 781L698 778L701 776L703 771L701 766L702 765L702 761L703 755L707 753L708 752L705 742L705 734L703 734L702 733L701 726L701 720L702 714L702 699L705 688L709 675L718 661L732 643L736 633L739 622L740 608L741 594L742 591L747 586L751 584L757 583L772 584L777 583L778 582L778 573L777 570L777 565L776 560L775 553L774 542L771 537L772 533L773 532L775 529L771 518L771 513L772 510L777 504L779 502L782 498L784 491L782 485L782 477L784 472L785 469L789 465L799 456L803 449L805 442L808 434L807 427L804 422L793 417L785 416L782 415L781 412L777 410L775 406L770 408L768 407L760 402L757 401L756 399L755 393L753 390L754 386L756 384L756 382L757 380L759 376L760 373L766 373L773 377L775 377L780 373L794 356L800 344L803 334L805 330L810 324L818 320L827 315L830 310L832 304L834 278L835 276L836 266L834 256L830 238L826 228L820 222L811 215L806 207L800 196L797 181L797 174L799 162L797 152L800 150L809 149L810 148L821 141L826 136L828 135L829 133L832 130L831 130L832 129L841 124L844 121L847 123L850 123L851 128L852 129L852 127L851 122L854 117L860 112Z"
+                />
+              </svg>
+              <canvas></canvas>
+            </div>
+            <ul class="catch-towns" aria-label="Towns">
+              <li class="up" style="--x: 78.46%; --y: 74.08%"><span>Hughenden</span></li>
+              <li style="--x: 65.39%; --y: 71.51%"><span>Richmond</span></li>
+              <li class="up" style="--x: 48.04%; --y: 69.81%"><span>Julia Creek</span></li>
+              <li style="--x: 32.68%; --y: 70.75%"><span>Cloncurry</span></li>
+              <li class="out" style="--x: 39.81%; --y: 10.75%"><span>Normanton</span></li>
+              <li class="out" style="--x: 20.13%; --y: 71.29%"><span>Mount Isa</span></li>
+            </ul>
+          </div>
+        </figure>
+        <div class="proc">
+          <article class="proc-beat">
+            <h3>Every weed, everywhere, all at once</h3>
+            <p>
+              The Flinders River catchment covers 109,716&nbsp;km², or about 1.1&nbsp;billion 10&nbsp;m pixels. Flying
+              all of it by helicopter, on survey lines 500&nbsp;m apart, might cost $4&nbsp;million, burn
+              200,000&nbsp;litres of fuel, and take nearly two years of flying.
+            </p>
+            <p>
+              Our weed distribution maps highlight infestations as small as a couple of trees across the entire
+              catchment. Land managers can survey priority areas first, or add them to flights already planned, such as
+              mustering. And in the bigger picture, a catchment-wide view helps coordinate a catchment-wide response.
+            </p>
+          </article>
+        </div>
+        <nav class="chapter-pager" aria-label="Chapters"><a class="btn btn-ghost" href="#processing" rel="prev"><i class="ph ph-arrow-left" aria-hidden="true"></i>Back: <span class="mono">03</span>&nbsp;Our software model</a><a class="btn btn-primary" href="#purchase">Purchase a Reading<i class="ph ph-arrow-right" aria-hidden="true"></i></a></nav>
+      </section>
+
+      <section id="purchase" class="cta" aria-labelledby="cta-title">
+        <div class="cta-art" id="cta-art"></div>
+        <div class="cta-copy">
+          <h2 id="cta-title">Purchase a Reading</h2>
+          <p>
+            Let us run the ritual incantations against our satellite data archive and discuss results with you.
+            Higher-quality readings require a willingness to share information you may have about known locations of
+            woody weeds.
+          </p>
+          <ul class="products">
+            <li class="product">
+              <h3>Mitchell River Reading</h3>
+              <p class="product-price">Complimentary for all locations within the Mitchell River catchment</p>
+            </li>
+            <li class="product">
+              <h3>Professional Reading</h3>
+              <p class="product-price">
+                Let's split the cost savings you'll realise by reducing your survey requirements
+              </p>
+            </li>
+            <li class="product">
+              <h3>Deluxe Live Reading</h3>
+              <p class="product-price">
+                Substantial reading fee + minimum $10,000 party budget + performer travel &amp; accommodation
+              </p>
+            </li>
+          </ul>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" disabled>
+              Readings currently available by invitation only
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- The Satellite view, larger: its corner button moves the shell here from its slot (in chapter 01
+           or 03), in the Fullscreen layout (Mobile on a narrow window), and its way back, Esc or a click
+           outside return it. Outside the chapters: a dialog inside a hidden chapter would open unseen. -->
+      <dialog class="spec-dialog" id="spec-dialog" aria-label="Satellite view" closedby="any">
+        <div class="spec-dialog-slot"></div>
+        <p class="spec-note">
+          The readings are real: every <span class="nobreak">Sentinel-2</span> and <span class="nobreak"
+          >Sentinel-1</span> pass of 2025 over the 10&nbsp;m pixel in the drawing, on the Flinders River plain, with the
+          960&nbsp;m image around it. The drawing is simplified: the beams, the satellites and the plants are not to
+          scale. The radar scattering follows the CEOS guide.
+          <a
+            class="ref"
+            href="https://ceos.org/ard/files/Laymans_SAR_Interpretation_Guide_2.0.pdf"
+            target="_blank"
+            rel="noopener"
+            aria-label="Reference: CEOS: A Layman's Interpretation Guide to L-band and C-band SAR data, v2.0 (opens in a new tab)"
+            title="CEOS: A Layman's Interpretation Guide to L-band and C-band SAR data, v2.0"
+          ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+        </p>
+      </dialog>
+    </main>
+
+    <footer class="mk-footer">
+      <p>Contains modified Copernicus Sentinel data 2025.</p>
+      <!-- Attribution wording required by the dataset's terms of use (Earth Engine catalog,
+           GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL, "Terms of Use", read 2026-11-19). -->
+      <p>
+        The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind.
+        <a
+          class="ref"
+          href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL"
+          target="_blank"
+          rel="noopener"
+          aria-label="Reference: Google Earth Engine catalog: Satellite Embedding V1 (opens in a new tab)"
+          title="Google Earth Engine catalog: Satellite Embedding V1"
+        ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+        Used under the CC&nbsp;BY&nbsp;4.0 licence.
+        <a
+          class="ref"
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Reference: Creative Commons Attribution 4.0 International licence (opens in a new tab)"
+          title="Creative Commons Attribution 4.0 International licence"
+        ><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+      </p>
+      <p>Copyright © Mitchell Jeffrey 2026</p>
+    </footer>
+  </body>
+</html>
